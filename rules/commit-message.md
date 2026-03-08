@@ -1,0 +1,28 @@
+# コミット規約
+
+## Git 運用
+リポジトリは4つ存在する。
+- `root-project/` : メタリポジトリ（CLAUDE.md・.claude/による統括）
+- `ai-dev-framework/` : AI駆動開発フレームワーク（ルール・テンプレート・ADR）
+- `expense-saas/` : プロダクトコード（public）
+- `dev-journal/` : 開発プロセス記録（進捗・日報・ログ）
+
+- ソースコード関連: `expense-saas/` でコミット
+- AI運用・ルール関連: `ai-dev-framework/` でコミット
+- 進捗・日報・ログ関連: `dev-journal/` でコミット
+- メタ設定: `root-project/` でコミット
+
+## コミット前必須事項
+- コミット前に必ずセッションログを記録すること（`rules/session-log.md` に従い `dev-journal/logs/YYYY-MM-DD/session-log.md` に追記してからコミット）
+
+## メッセージ形式
+- 言語: 日本語
+- 形式: Conventional Commits（`feat:`, `fix:`, `chore:` 等）
+
+## 必須フッター
+全コミットの末尾に必ず付与する:
+`Co-Authored-By: Claude <noreply@anthropic.com>`
+
+## 禁止事項
+- `.env` ファイルのコミット
+- ユーザー指示なしの `git commit` / `git push`
