@@ -9,6 +9,9 @@ YYYY-MM-DD
 ## 影響度
 <!-- 高 / 中 / 低 -->
 
+## 発見経緯
+<!-- proactive / review / escalation / user-report -->
+
 ## 関連ステップ
 <!-- 例: Step 2（ドメイン設計）-->
 
