@@ -29,6 +29,7 @@ codex exec "Step N（ステップ名）の初回レビューを実施してく�
 codex exec "Step 2（ドメイン設計）の初回レビューを実施してください" --full-auto
 ```
 
+- 作業ディレクトリが `root-project/` であることを前提とする
 - Bash ツールの `run_in_background: true` で実行する（長時間かかるため）
 - 完了通知を受け取ったら、`dev-journal/review-findings/open/` に指摘が起票されているか確認する
 
