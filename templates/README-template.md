@@ -11,7 +11,7 @@
 ```markdown
 # Expense Reimbursement SaaS
 
-> A multi-tenant expense reimbursement SaaS application built with Rust (Actix Web) and React (TypeScript).
+> A multi-tenant expense reimbursement SaaS application built with Go and React (TypeScript).
 
 ## Overview
 
@@ -29,10 +29,10 @@
 
 | Layer | Technology | Rationale |
 |-------|-----------|-----------|
-| Backend | Rust (Actix Web) | [brief reason] |
+| Backend | Go | [brief reason] |
 | Frontend | React (TypeScript, Vite) | [brief reason] |
 | Database | PostgreSQL | [brief reason] |
-| DB Access | SQLx | [brief reason] |
+| DB Access | [Step 3 で選定] | [brief reason] |
 | Infrastructure | AWS (ECS Fargate, RDS, S3) | [brief reason] |
 | CI/CD | GitHub Actions | [brief reason] |
 
@@ -52,7 +52,7 @@
 
 ### Prerequisites
 
-- Rust (latest stable)
+- Go (1.24+)
 - Node.js (v20+)
 - Docker & Docker Compose
 - PostgreSQL 16
@@ -67,11 +67,11 @@ cd expense-reimbursement-saas
 # Start local development environment
 docker compose up -d
 
-# Run database migrations
-sqlx migrate run
+# Run database migrations (tool TBD)
+# migrate -path database/migrations -database $DATABASE_URL up
 
 # Start backend
-cd apps/api && cargo run
+cd apps/api && go run ./cmd/api
 
 # Start frontend (in another terminal)
 cd apps/web && npm install && npm run dev
@@ -89,7 +89,7 @@ cd apps/web && npm install && npm run dev
 
 \```bash
 # Run backend tests
-cargo test
+go test ./...
 
 # Run frontend tests
 npm test
@@ -117,10 +117,10 @@ npx playwright test
 
 \```
 apps/
-  api/          # Rust backend (Actix Web)
+  api/          # Go backend
   web/          # React frontend (TypeScript, Vite)
 database/
-  migrations/   # SQLx migrations
+  migrations/   # DB migrations
 docker/         # Docker configurations
 infra/          # Terraform / IaC
 tests/
