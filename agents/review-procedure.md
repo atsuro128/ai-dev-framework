@@ -2,7 +2,7 @@
 
 ## Step 1: 対象成果物の確認
 
-`dev-journal/guide/portfolio_project_steps.md` の対象ステップの「成果物」「完了条件」を確認する。
+`dev-journal/guide/project_steps.md` の対象ステップの「成果物」「完了条件」を確認する。
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|
