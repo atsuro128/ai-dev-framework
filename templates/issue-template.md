@@ -4,7 +4,7 @@
 YYYY-MM-DD
 
 ## カテゴリ
-<!-- requirements / domain / architecture / ui-design / detail-design / testing / implementation / security / infrastructure / project-management -->
+<!-- requirements / domain / architecture / ui-design / detail-design / testing / implementation / security / infrastructure / project-management / ai-ops -->
 
 ## 影響度
 <!-- 高 / 中 / 低 -->
