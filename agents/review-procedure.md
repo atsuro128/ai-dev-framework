@@ -163,6 +163,7 @@
 レビュー指摘は `dev-journal/review-findings/` で管理する（issue とは別管理）。
 
 - **1 指摘 = 1 ファイル**: `dev-journal/review-findings/open/NNN-kebab-case.md` を作成
+- テンプレート: `ai-dev-framework/templates/review-finding-template.md` に従うこと
 - 番号体系は `dev-journal/review-findings/` 内（`open/`・`pending-review/`・`resolved/` 横断）で一意の連番
 
 > 指摘のうち、独立した設計判断が必要で対応が大きいものは issue に昇格させる。
