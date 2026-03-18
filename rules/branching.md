@@ -2,8 +2,10 @@
 
 ## 適用範囲
 
-`expense-saas/` リポジトリの実装フェーズ（Step 6 以降）に適用する。
-設計ドキュメント（`dev-journal/`）は対象外。
+サブエージェントが成果物を並列作成する全フェーズに適用する。
+
+- Step 4+5（設計フェーズ）: `dev-journal/deliverables/docs/` 配下の設計ドキュメント
+- Step 6 以降（実装フェーズ）: `expense-saas/` 配下のソースコード
 
 ## 方針
 
