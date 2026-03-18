@@ -2,7 +2,6 @@
 id: "{タスクID}"
 title: "{タスクタイトル}"
 status: "not_started"
-wave: {Wave番号}
 depends_on: []
 session: ""
 branch: ""
