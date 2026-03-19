@@ -6,9 +6,20 @@
 ## ファイル命名規則
 
 ```
-YYYY-MM-DD-{slug}.md
+YYYY-MM-DD.md       — 1セッション1ファイル（日付単位）
 ```
 
-## ディレクトリは自動管理
+## ディレクトリ構成
 
-`/retrospective` がエントリを作成し、`/self-review` がルール化済みのエントリにマークを付ける。
+```
+knowledge/
+├── README.md
+├── archived/       — ルール化対応済みのエントリ
+└── YYYY-MM-DD.md   — 未対応エントリ（トップレベル）
+```
+
+## ライフサイクル
+
+1. `/retrospective` がトップレベルにエントリを作成
+2. `/self-review` が未対応エントリを分析しルール化
+3. 全項目が対応済みになったエントリは `archived/` に移動
