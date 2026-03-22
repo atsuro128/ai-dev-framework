@@ -4,7 +4,7 @@
 
 ### 1.1 対象成果物
 
-`dev-journal/guide/project_steps.md` の対象ステップの「成果物」「完了条件」を確認する。
+該当 Step の作業分解ファイル（`dev-journal/guide/work-breakdown/step*.md`）の「成果物」「完了条件」「レビュー観点」を確認する。
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|
