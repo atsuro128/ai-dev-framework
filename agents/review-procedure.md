@@ -59,7 +59,10 @@
 | 4 | `dev-journal/guide/work-breakdown/step4-basic-design.md` |
 | 5 | `dev-journal/guide/work-breakdown/step5-detail-design.md` |
 | 6 | `dev-journal/guide/work-breakdown/step6-testing.md` |
-| 7 | `dev-journal/guide/work-breakdown/step7-implementation.md` |
+| 7 | `dev-journal/guide/work-breakdown/step7-foundation.md` |
+| 8 | `dev-journal/guide/work-breakdown/step8-test-implementation.md` |
+| 9 | `dev-journal/guide/work-breakdown/step9-feature-implementation.md` |
+| 10 | `dev-journal/guide/work-breakdown/step10-system-test.md` |
 
 ---
 
