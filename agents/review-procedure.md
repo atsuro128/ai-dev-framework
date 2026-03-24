@@ -4,7 +4,18 @@
 
 ### 1.1 対象成果物
 
-該当 Step の作業分解ファイル（`dev-journal/guide/work-breakdown/step*.md`）の「成果物」「完了条件」「レビュー観点」を確認する。
+まず、対象プロジェクトの作業分解ファイル（`dev-journal/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
+
+レビューでは、以下を **対象 Step の正本** として扱うこと。
+
+- 成果物
+- 完了条件
+- レビュー観点
+- 依存関係
+- 並列着手条件や固定事項
+
+`ai-dev-framework/agents/` にある本手順は**汎用のレビュー手順**であり、Step 名・成果物構成・完了条件の詳細は各プロジェクト側定義を優先する。
+入力探索を短縮したい場合は、プロジェクト側のレビュー入力インデックス（例: `dev-journal/guide/review-input-index.md`）を参照してよい。ただし、最終判定の正本は常に work-breakdown とする。
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|
@@ -15,7 +26,9 @@
 | 4 | 基本設計 | `dev-journal/deliverables/docs/40_basic_design/` |
 | 5 | 詳細設計 | `dev-journal/deliverables/docs/50_detail_design/` |
 | 6 | テスト設計 | `dev-journal/deliverables/docs/60_test/` |
-| 7 | 実装・運用 | `expense-saas/` |
+| 7 以降 | 実装系 Step | プロジェクトのアプリケーションコード、テストコード、CI/CD 設定、運用設定など |
+
+> Step 数・名称・分割はプロジェクトごとに異なってよい。上表は典型例であり、実際の判定は対象プロジェクトの work-breakdown に従うこと。
 
 ### 1.2 上流資料の確認（必須）
 
@@ -31,7 +44,14 @@
 | 4（基本設計） | `docs/10_requirements/usecases.md`, `docs/20_domain/state_machine.md`, `docs/30_arch/architecture.md` |
 | 5（詳細設計） | `docs/10_requirements/rbac.md`, `docs/20_domain/`, `docs/30_arch/`, `docs/40_basic_design/` |
 | 6（テスト設計） | `docs/10_requirements/`（要件）, `docs/20_domain/`（不変条件）, `docs/50_detail_design/`（API・DB・認可） |
-| 7（実装） | `docs/50_detail_design/`（API・DB・認可・セキュリティ）, `docs/60_test/`（テスト方針） |
+| 7 以降（実装系） | 直近の設計成果物、テスト方針、対象 Step の直前 Step 成果物 |
+
+実装系 Step では、少なくとも以下を確認する。
+
+- 直近の設計成果物（API、DB、認可、セキュリティ、監視、画面仕様など）
+- テスト方針・テストケース
+- 対象 Step の work-breakdown に列挙された固定事項・共通契約
+- その Step に関連する open issue / review findings
 
 ---
 
@@ -45,24 +65,27 @@
 - [ ] **上流資料との整合性**（上流で定義された要件・ルール・制約が正しく反映されているか）
 - [ ] 成果物**内部**の整合性（同一ステップの文書間で矛盾・重複がないか）
 - [ ] 意思決定事項に未決のものが残っていないか
+- [ ] **下流作業可能性**: 後続担当が追加の解釈なしで作業できる状態か
+- [ ] 固定すべき共通契約・責務境界・配置ルールが曖昧なまま残っていないか
+- [ ] 既存の issue / review findings と矛盾する変更になっていないか
 
 ### ステップ別観点
 
 該当 Step の work-breakdown ファイルにある「レビュー観点」セクションを参照すること。
 
-| Step | work-breakdown |
-|------|---------------|
-| 0 | `dev-journal/guide/work-breakdown/step0-preparation.md` |
-| 1 | `dev-journal/guide/work-breakdown/step1-requirements.md` |
-| 2 | `dev-journal/guide/work-breakdown/step2-domain.md` |
-| 3 | `dev-journal/guide/work-breakdown/step3-architecture.md` |
-| 4 | `dev-journal/guide/work-breakdown/step4-basic-design.md` |
-| 5 | `dev-journal/guide/work-breakdown/step5-detail-design.md` |
-| 6 | `dev-journal/guide/work-breakdown/step6-testing.md` |
-| 7 | `dev-journal/guide/work-breakdown/step7-foundation.md` |
-| 8 | `dev-journal/guide/work-breakdown/step8-test-implementation.md` |
-| 9 | `dev-journal/guide/work-breakdown/step9-feature-implementation.md` |
-| 10 | `dev-journal/guide/work-breakdown/step10-system-test.md` |
+対象プロジェクトの Step 一覧・ファイル名・分割方法をこの手順に複製しないこと。
+レビュー時は、対象プロジェクトで現在有効な work-breakdown を直接参照し、その定義を正本として扱う。
+
+### 判定基準
+
+レビューの最終判定は、個々の指摘件数ではなく、**下流工程が曖昧さや矛盾なく進められるか**で判断する。
+
+- `PASS`: 下流が問題なく進められる
+- `FIX`: 修正すれば解消できる問題がある
+- `ESCALATE`: 上流修正や方針判断が必要で、その場で閉じられない
+- `PASS with NOTE`: 改善余地はあるが、下流には影響しない
+
+重大な未確定事項、責務境界の曖昧さ、共通契約の未固定がある場合は `FIX` または `ESCALATE` とする。
 
 ---
 
@@ -76,3 +99,10 @@
 
 > 指摘のうち、独立した設計判断が必要で対応が大きいものは issue に昇格させる。
 昇格の判断はユーザーに確認すること。
+
+各指摘には少なくとも以下を明記すること。
+
+- 何が問題か
+- どの上流定義・完了条件・レビュー観点に反しているか
+- 下流にどんな支障が出るか
+- 修正で閉じるべきか、issue 化すべきか
