@@ -60,7 +60,7 @@
 ### 共通観点（全ステップ必須）
 
 - [ ] ステップの**完了条件**をすべて満たしているか
-- [ ] 用語が `dev-journal/references/glossary.md` に準拠しているか
+- [ ] 用語が `dev-journal/deliverables/docs/01_glossary.md` に準拠しているか
 - [ ] MVP スコープ（`dev-journal/deliverables/docs/02_scope.md`）の範囲内か
 - [ ] **上流資料との整合性**（上流で定義された要件・ルール・制約が正しく反映されているか）
 - [ ] 成果物**内部**の整合性（同一ステップの文書間で矛盾・重複がないか）
