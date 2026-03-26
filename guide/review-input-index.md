@@ -22,8 +22,9 @@ reviewer が毎回広範囲を探索しなくても、対象 Step のレビュ�
 
 | Step | 主成果物 | 必読の上流資料 | 任意参照 | 関連確認先 |
 |------|----------|----------------|----------|------------|
+| Pre-Step 構想整理・前提調査 | `deliverables/docs/pre_step/` | なし | `references/links.md` | `issues/`, `review-findings/` |
 | 0 事前準備 | `deliverables/docs/00_goals.md`, `01_glossary.md`, `02_scope.md` | なし | `references/links.md` | `issues/`, `review-findings/` |
-| 1 要件定義 | `deliverables/docs/10_requirements/` | `deliverables/docs/00_goals.md`, `01_glossary.md`, `02_scope.md` | — | `issues/`, `review-findings/` |
+| 1 要件定義 | `deliverables/docs/10_requirements/` | `deliverables/docs/00_goals.md`, `01_glossary.md`, `02_scope.md` | `deliverables/docs/pre_step/` | `issues/`, `review-findings/` |
 | 2 ドメイン設計 | `deliverables/docs/20_domain/` | `deliverables/docs/10_requirements/requirements.md`, `usecases.md`, `policies.md` | — | `issues/`, `review-findings/` |
 | 3 アーキテクチャ設計 | `deliverables/docs/30_arch/` | `deliverables/docs/10_requirements/`, `deliverables/docs/20_domain/` | `deliverables/docs/30_arch/adr/` | `issues/`, `review-findings/` |
 | 4 基本設計 | `deliverables/docs/40_basic_design/` | `deliverables/docs/10_requirements/usecases.md`, `deliverables/docs/20_domain/state_machine.md`, `deliverables/docs/30_arch/architecture.md` | `deliverables/docs/30_arch/diagrams.md` | `issues/`, `review-findings/` |

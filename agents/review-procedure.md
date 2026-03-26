@@ -4,7 +4,7 @@
 
 ### 1.1 対象成果物
 
-まず、対象プロジェクトの作業分解ファイル（`ai-dev-framework/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
+まず、対象プロジェクトの作業分解ファイル（`ai-dev-framework/guide/work-breakdown/pre-step-discovery.md`, `ai-dev-framework/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
 
 レビューでは、以下を **対象 Step の正本** として扱うこと。
 
@@ -19,6 +19,7 @@
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|
+| Pre-Step | 構想整理・前提調査 | `dev-journal/deliverables/docs/pre_step/` |
 | 0 | 事前準備 | `dev-journal/deliverables/docs/`（00_goals, 01_glossary, 02_scope） |
 | 1 | 要件定義 | `dev-journal/deliverables/docs/10_requirements/` |
 | 2 | ドメイン設計 | `dev-journal/deliverables/docs/20_domain/` |
@@ -37,6 +38,7 @@
 
 | レビュー対象 Step | 読み込む上流資料 |
 |-----------------|---------------|
+| Pre-Step（構想整理・前提調査） | なし（最上流） |
 | 0（事前準備） | なし（最上流） |
 | 1（要件定義） | `docs/00_goals.md`, `docs/01_glossary.md`, `docs/02_scope.md` |
 | 2（ドメイン設計） | `docs/10_requirements/`（requirements, usecases, policies） |

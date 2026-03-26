@@ -26,7 +26,9 @@
 | 用語集 | `deliverables/docs/01_glossary.md` | 用語統一 |
 | スコープ定義 | `deliverables/docs/02_scope.md` | MVP 境界、将来対応、対象外 |
 
-`preliminary/` 配下の資料は、必要であれば探索・分析の参考資料として読んでよい。ただし reviewer の最終判定の正本にはしない。
+`deliverables/docs/pre_step/` 配下の資料は、必要であれば探索・分析の参考資料として読んでよい。ただし reviewer の最終判定の正本にはしない。
+
+`deliverables/docs/pre_step/` 配下の資料は、本来 Pre-Step で作成・更新される探索成果物として扱う。Step 1 では、それらをそのまま正本にせず、必要な判断・ルール・ID を正式成果物へ昇格させる。
 
 ## 成果物（出力）
 
@@ -112,11 +114,11 @@
 - Step 2 以降の成果物は、必要に応じて要件ID・ルールID・UC-ID を参照する
 - reviewer は「ID があるか」だけでなく「参照先が正しいか」を確認する
 
-## preliminary の扱い
+## Pre-Step 成果物の扱い
 
-- `preliminary/` は探索・分析のアーカイブとする
+- `deliverables/docs/pre_step/` は探索・分析の成果物置き場とする
 - 継続利用する判断・ID・ルールは、Step 1 の正式成果物へ昇格させる
-- `preliminary/04_business-rules.md` を最終正本として残さない
+- `pre_step/04_business-rules.md` を最終正本として残さない
 
 ## Phase 3 / 将来対応の記載ルール
 

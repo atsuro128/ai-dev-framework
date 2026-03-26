@@ -31,7 +31,7 @@ Step 1 で確定したビジネスルール・状態遷移ルール・RBAC を�
 | ポリシー定義 | `deliverables/docs/10_requirements/policies.md` | ルールID参照、RBAC・状態遷移ルール・業務ルールの確認 |
 | 用語集 | `deliverables/docs/01_glossary.md` | エンティティ名・状態名・操作名の統一 |
 
-`preliminary/` 配下の資料は、必要であれば探索・分析の参考資料として読んでよい。ただし reviewer の最終判定の正本にはしない。
+`deliverables/docs/pre_step/` 配下の資料は、必要であれば探索・分析の参考資料として読んでよい。ただし reviewer の最終判定の正本にはしない。
 
 ## 成果物（出力）
 
