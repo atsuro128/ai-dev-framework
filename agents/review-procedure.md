@@ -39,10 +39,10 @@
 |-----------------|---------------|
 | 0（事前準備） | なし（最上流） |
 | 1（要件定義） | `docs/00_goals.md`, `docs/01_glossary.md`, `docs/02_scope.md` |
-| 2（ドメイン設計） | `docs/10_requirements/`（requirements, workflow, rbac, business-rules） |
+| 2（ドメイン設計） | `docs/10_requirements/`（requirements, usecases, policies） |
 | 3（アーキテクチャ設計） | `docs/10_requirements/`（非機能要件）, `docs/20_domain/`（不変条件・集約設計） |
 | 4（基本設計） | `docs/10_requirements/usecases.md`, `docs/20_domain/state_machine.md`, `docs/30_arch/architecture.md` |
-| 5（詳細設計） | `docs/10_requirements/rbac.md`, `docs/20_domain/`, `docs/30_arch/`, `docs/40_basic_design/` |
+| 5（詳細設計） | `docs/10_requirements/policies.md`, `docs/20_domain/`, `docs/30_arch/`, `docs/40_basic_design/` |
 | 6（テスト設計） | `docs/10_requirements/`（要件）, `docs/20_domain/`（不変条件）, `docs/50_detail_design/`（API・DB・認可） |
 | 7 以降（実装系） | 直近の設計成果物、テスト方針、対象 Step の直前 Step 成果物 |
 

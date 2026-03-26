@@ -9,7 +9,7 @@
 | 扱わない内容 | ドメインモデルの構造、API 実装、認可ミドルウェア設計 |
 | 主な参照元 | `requirements.md`, `02_scope.md`, `01_glossary.md` |
 | 主な参照先 | `20_domain/domain_model.md`, `20_domain/state_machine.md`, `50_detail_design/authz.md`, `60_test/traceability.md` |
-| 主な移行元 | `10_requirements/rbac.md`, `10_requirements/workflow.md`, `10_requirements/preliminary/04_business-rules.md` |
+| 主な移行元 | `10_requirements/preliminary/rbac.md`, `10_requirements/preliminary/workflow.md`, `10_requirements/preliminary/04_business-rules.md` |
 
 ## 必須セクション
 
