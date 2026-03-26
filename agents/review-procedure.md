@@ -4,7 +4,7 @@
 
 ### 1.1 対象成果物
 
-まず、対象プロジェクトの作業分解ファイル（`dev-journal/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
+まず、対象プロジェクトの作業分解ファイル（`ai-dev-framework/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
 
 レビューでは、以下を **対象 Step の正本** として扱うこと。
 
@@ -15,7 +15,7 @@
 - 並列着手条件や固定事項
 
 `ai-dev-framework/agents/` にある本手順は**汎用のレビュー手順**であり、Step 名・成果物構成・完了条件の詳細は各プロジェクト側定義を優先する。
-入力探索を短縮したい場合は、プロジェクト側のレビュー入力インデックス（例: `dev-journal/guide/review-input-index.md`）を参照してよい。ただし、最終判定の正本は常に work-breakdown とする。
+入力探索を短縮したい場合は、プロジェクト側のレビュー入力インデックス（例: `ai-dev-framework/guide/review-input-index.md`）を参照してよい。ただし、最終判定の正本は常に work-breakdown とする。
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|

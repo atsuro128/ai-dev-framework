@@ -2,13 +2,13 @@
 
 Issue の解決内容が妥当かを検証するレビュー手順。
 
-対象: `dev-journal/progress-management/issues/pending-review/` にある issue
+対象: `dev-journal/issues/pending-review/` にある issue
 
 ---
 
 ## Step 1: レビュー対象の確認
 
-**`dev-journal/progress-management/issues/pending-review/`** を確認し、レビュー待ちの issue 一覧を把握する。
+**`dev-journal/issues/pending-review/`** を確認し、レビュー待ちの issue 一覧を把握する。
 
 対象 issue ごとに、以下を特定すること。
 
@@ -43,8 +43,8 @@ Issue の解決内容が妥当かを検証するレビュー手順。
 
 ## Step 3: レビュー結果の処理
 
-- **解決が妥当**: `dev-journal/progress-management/issues/resolved/` へ移動
-- **解決が不十分**: issue ファイルに追加コメントを記載し、`dev-journal/progress-management/issues/open/` へ差し戻す
+- **解決が妥当**: `dev-journal/issues/resolved/` へ移動
+- **解決が不十分**: issue ファイルに追加コメントを記載し、`dev-journal/issues/open/` へ差し戻す
 
 差し戻し時は、少なくとも以下を記載すること。
 
@@ -55,10 +55,10 @@ Issue の解決内容が妥当かを検証するレビュー手順。
 
 ---
 
-## `dev-journal/progress-management/issues/` フォルダ運用ルール
+## `dev-journal/issues/` フォルダ運用ルール
 
 ```
-dev-journal/progress-management/issues/
+dev-journal/issues/
 ├── open/             # 未対応・対応中の issue
 ├── pending-review/   # 解決済み・レビュー待ち
 └── resolved/         # レビュー完了・クローズ済み
