@@ -50,7 +50,7 @@ Step 4 で確定した画面一覧と画面遷移を元に、実装者・テス�
 | 添付ファイル設計 | `deliverables/docs/50_detail_design/files.md` |
 | 監視・ログ設計 | `deliverables/docs/50_detail_design/monitoring.md` |
 | UI デザインガイドライン | `deliverables/docs/50_detail_design/ui-guidelines.md` |
-| 機能別画面詳細仕様 | `deliverables/docs/50_detail_design/screens/*.md` |
+| 画面詳細仕様 | `deliverables/docs/50_detail_design/screens/*.md` |
 
 ## 各成果物の責務
 
@@ -181,6 +181,8 @@ Step 4 で確定した画面一覧と画面遷移を元に、実装者・テス�
   - 全画面共通の UI ガイドライン（ui-guidelines.md に委譲）
   - 画面間の遷移定義（ui_flow.md に委譲）
   - API の詳細定義（openapi.yaml に委譲）
+- 使用テンプレート:
+  - `ai-dev-framework/templates/docs-v2/50_detail_design/screens/screen-detail-template.md`
 
 ## 正本テーブル
 

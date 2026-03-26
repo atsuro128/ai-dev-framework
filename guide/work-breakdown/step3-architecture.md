@@ -96,7 +96,7 @@ Step 1 の非機能要求と Step 2 のドメイン設計を入力に、シス�
 - 含めない内容:
   - 設計仕様の詳細（architecture.md に委譲）
   - 図（diagrams.md に委譲）
-- ADR テンプレート: `ai-dev-framework/templates/adr-template.md` を使用する
+- ADR テンプレート: `ai-dev-framework/templates/ADR-template.md` を使用する
 
 ## 正本テーブル
 
@@ -268,7 +268,7 @@ architecture.md には以下の運用観点の概要を含める。
   - CLAUDE.md §技術スタック（既に決定済みだが、「なぜ」を記録する）
   - requirements.md §パフォーマンス目標（技術選定の制約）
   - requirements.md §セキュリティ要件（JWT RS256、Argon2id 等）
-- **ADR テンプレート**: `ai-dev-framework/templates/adr-template.md`
+- **ADR テンプレート**: `ai-dev-framework/templates/ADR-template.md`
 - **完了条件**: 各技術について「なぜ選んだか」「何を不採用にしたか」が ADR として読める。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-2: ADR — マルチテナント方式
@@ -278,7 +278,7 @@ architecture.md には以下の運用観点の概要を含める。
 - **参照先**:
   - domain_model.md §エンティティ定義（Tenant の関係構造）
   - domain_model.md §集約設計（テナント境界の扱い）
-- **ADR テンプレート**: `ai-dev-framework/templates/adr-template.md`
+- **ADR テンプレート**: `ai-dev-framework/templates/ADR-template.md`
 - **完了条件**: テナント分離方式の判断根拠が明確。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-3: ADR — RLS テナント分離
@@ -290,7 +290,7 @@ architecture.md には以下の運用観点の概要を含める。
   - domain_model.md §不変条件（テナント分離に関するドメインルール）
   - requirements.md §セキュリティ要件（TNT-001〜005 等）
   - ADR 0002（3-2 の結論）
-- **ADR テンプレート**: `ai-dev-framework/templates/adr-template.md`
+- **ADR テンプレート**: `ai-dev-framework/templates/ADR-template.md`
 - **完了条件**: RLS ポリシーの方針（どのテーブルに適用するか）が決まっている。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-4: ADR — インフラ選定
@@ -301,7 +301,7 @@ architecture.md には以下の運用観点の概要を含める。
   - requirements.md §パフォーマンス（同時接続100ユーザー等の規模感）
   - requirements.md §可用性（99.5%、ヘルスチェック、DB バックアップ）
   - requirements.md §データ（バックアップ・タイムゾーン等）
-- **ADR テンプレート**: `ai-dev-framework/templates/adr-template.md`
+- **ADR テンプレート**: `ai-dev-framework/templates/ADR-template.md`
 - **完了条件**: インフラ構成の全体像が決まっている。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-7: ADR — 監視・ログ戦略
@@ -314,7 +314,7 @@ architecture.md には以下の運用観点の概要を含める。
   - アラート: 閾値の方針（p95 レスポンスタイム、エラーレート等）
 - **依存**: 3-4 のインフラ選定が確定していること
 - **参照先**: requirements.md §パフォーマンス目標, §可用性・ヘルスチェック
-- **ADR テンプレート**: `ai-dev-framework/templates/adr-template.md`
+- **ADR テンプレート**: `ai-dev-framework/templates/ADR-template.md`
 - **完了条件**: 「何を監視し、どう記録するか」の方針が ADR として読める。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-5: アーキテクチャ設計
