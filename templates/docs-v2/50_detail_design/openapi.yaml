@@ -1,0 +1,31 @@
+openapi: 3.1.0
+info:
+  title: API Template
+  version: 0.1.0
+  description: |
+    Step 5 の API 正本テンプレート。
+    各 operation には以下を持たせること:
+    - summary
+    - description
+    - operationId
+    - tags
+    - x-requirements
+    - x-authz
+paths: {}
+components:
+  schemas: {}
+
+# x-requirements 例:
+# x-requirements:
+#   - RQ-001
+#   - NFR-003
+#
+# x-authz 例:
+# x-authz:
+#   roles: [admin, approver]
+#   ownership_required: false
+#   tenant_boundary: true
+#
+# 主な移行元:
+# - 50_detail_design/openapi.yaml
+

@@ -1,8 +1,8 @@
-# Step 9: 機能実装 — 作業分解
+# Step 10: 機能実装 — 作業分解
 
 ## 概要
 
-Step 8 で実装した失敗するテストを全て通す。テストケースファイル単位で BE 実装 → FE 実装を進める。
+Step 9 で実装した失敗するテストを全て通す。テストケースファイル単位で BE 実装 → FE 実装を進める。
 
 ## 前提
 
@@ -10,7 +10,7 @@ Step 8 で実装した失敗するテストを全て通す。テストケース�
 
 | 成果物 | パス |
 |--------|------|
-| アーキテクチャ設計 | `deliverables/docs/30_architecture/architecture.md` |
+| アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` |
 | 画面一覧 | `deliverables/docs/40_basic_design/screens.md` |
 | 画面遷移図 | `deliverables/docs/40_basic_design/ui_flow.md` |
 | 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` |
@@ -28,14 +28,14 @@ Step 8 で実装した失敗するテストを全て通す。テストケース�
 | テストケース（ワークフロー） | `deliverables/docs/60_test/test_cases/workflow.md` |
 | テストケース（ダッシュボード） | `deliverables/docs/60_test/test_cases/dashboard.md` |
 | テストケース（テナント管理） | `deliverables/docs/60_test/test_cases/tenant.md` |
-| Step 8 のテストコード | `expense-saas/apps/` |
+| Step 9 のテストコード | `expense-saas/apps/` |
 
 ### 作業計画
 
 Step 着手時にまず作業計画を立案し、以下に保存する:
 
 - テンプレート: `templates/task-plan.md`
-- 配置先: `progress-management/task-plans/step9-feature-implementation.md`
+- 配置先: `progress-management/task-plans/step10-feature-implementation.md`
 - 計画が確定してから成果物作成に入ること
 
 ### 計画レビューゲート
@@ -51,14 +51,14 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 
 ### 完了条件（Step 全体）
 
-- 9-A〜9-G の全テストケースが通過している
+- 10-A〜10-G の全テストケースが通過している
 - 申請 → 承認 → 支払の一連フローが API + UI で通る
 
 ### 作業ルール（並列実装向け）
 
 - 各機能タスクは `1 テストケースファイル = 1 実装担当` を原則とする
 - 進行順は `BE 実装 -> BE レビュー完了 -> FE 実装 -> FE レビュー完了 -> 統合確認` とし、未レビューのまま次段階へ進めない
-- 各担当は、対応する Step 8 のテストを通すことをタスク完了条件に含める
+- 各担当は、対応する Step 9 のテストを通すことをタスク完了条件に含める
 - 共通基盤（ミドルウェア、共通エラー処理、OpenAPI 生成物、共通 UI 基盤）の変更は、機能タスク内で独断変更せず Lead 判断で扱う
 - レビュー依頼時には、変更した API、変更した画面、追加した共通部品、他タスクへの影響を明記する
 - マージ順は依存グラフに従う。依存先タスクの変更を取り込んだ場合、対象テストを再実行する
@@ -69,7 +69,7 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 
 成果物内の「品質チェック」は作成者のセルフチェック。以下は reviewer が検証する観点。
 
-> Step 9 は未着手のため、以下は現時点で定義できる観点。着手時に実装スコープを踏まえて精緻化すること。具体的なコードレビュー基準（コーディング規約、エラーハンドリング方針等）は着手時に定義する。
+> Step 10 は未着手のため、以下は現時点で定義できる観点。着手時に実装スコープを踏まえて精緻化すること。具体的なコードレビュー基準（コーディング規約、エラーハンドリング方針等）は着手時に定義する。
 
 ### 全タスク共通
 
@@ -77,7 +77,7 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 - 実装が上流設計（OpenAPI, db_schema, authz, security, files, screens/*.md）の仕様どおりであるか
 - テナント分離の二重保証（アプリ層 WHERE + RLS）が全クエリで実装されているか
 - レイヤー構成（Handler → Service → Domain → Repository）が `architecture.md` に従っているか
-- Step 7 で固定した共通契約（エラー形式、認証/テナントコンテキスト、RBAC 入口、OpenAPI 生成物の責務境界、共通 UI/API 基盤）から逸脱していないか
+- Step 8（基盤構築）で固定した共通契約（エラー形式、認証/テナントコンテキスト、RBAC 入口、OpenAPI 生成物の責務境界、共通 UI/API 基盤）から逸脱していないか
 
 #### 2. セキュリティ
 - SQL インジェクション対策（プレースホルダの使用）
@@ -90,7 +90,7 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 #### 3. テスト品質
 - `test_cases/*.md` の全テストケースが通過しているか
 - テスト結果が CI で自動検証されているか
-- 実装コードと Step 8 のテストコードの対応が追跡可能か
+- 実装コードと Step 9 のテストコードの対応が追跡可能か
 - 修正に伴い追加・更新すべきテストが取りこぼされていないか
 
 ### 段階別レビュー
@@ -102,7 +102,7 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 
 #### 5. FE レビュー
 - 画面仕様（`screens/*.md`）どおりの UI が実装されているか
-- API クライアント、認証トークン管理、共通エラーハンドリングの利用方式が Step 7 の基盤と一致しているか
+- API クライアント、認証トークン管理、共通エラーハンドリングの利用方式が Step 8（基盤構築）の基盤と一致しているか
 - 権限不足・入力エラー・状態遷移エラーなどの表示が仕様どおりユーザーに伝わるか
 
 #### 6. 統合確認
@@ -126,27 +126,27 @@ Step 着手時にまず作業計画を立案し、以下に保存する:
 
 ## タスク一覧
 
-各機能タスクはテストケースファイル単位。テストは Step 8 で実装済みなので、BE 実装 → FE 実装の2ステップで進める。
+各機能タスクはテストケースファイル単位。テストは Step 9 で実装済みなので、BE 実装 → FE 実装の2ステップで進める。
 
 | ID | タスク | テストケース | 依存 | 状態 |
 |----|--------|-------------|------|------|
-| 9-A | 認証 | auth.md（80件） | Step 8 完了（8-A） | 未着手 |
-| 9-B | レポート | reports.md（90件） | 9-A | 未着手 |
-| 9-C | ダッシュボード | dashboard.md（25件） | 9-A | 未着手 |
-| 9-D | テナント管理 | tenant.md（11件） | 9-A | 未着手 |
-| 9-E | 明細 | items.md（75件） | 9-B | 未着手 |
-| 9-F | ワークフロー | workflow.md（62件） | 9-B | 未着手 |
-| 9-G | 添付ファイル | attachments.md（54件） | 9-E | 未着手 |
+| 10-A | 認証 | auth.md（80件） | Step 9 完了（9-A） | 未着手 |
+| 10-B | レポート | reports.md（90件） | 10-A | 未着手 |
+| 10-C | ダッシュボード | dashboard.md（25件） | 10-A | 未着手 |
+| 10-D | テナント管理 | tenant.md（11件） | 10-A | 未着手 |
+| 10-E | 明細 | items.md（75件） | 10-B | 未着手 |
+| 10-F | ワークフロー | workflow.md（62件） | 10-B | 未着手 |
+| 10-G | 添付ファイル | attachments.md（54件） | 10-E | 未着手 |
 
 ### 依存グラフ
 
 ```
-Step 8 完了
-  └→ 9-A (認証) ─┬→ 9-B (レポート) ─┬→ 9-E (明細) → 9-G (添付)
-                  ├→ 9-C (ダッシュボード)  └→ 9-F (ワークフロー)
-                  └→ 9-D (テナント管理)
-                                              ↓
-                                        Step 10 (システムテスト・UAT)
+Step 9 完了
+  └→ 10-A (認証) ─┬→ 10-B (レポート) ─┬→ 10-E (明細) → 10-G (添付)
+                   ├→ 10-C (ダッシュボード)  └→ 10-F (ワークフロー)
+                   └→ 10-D (テナント管理)
+                                               ↓
+                                         Step 11 (システムテスト・UAT)
 ```
 
 **最大並列数**: 認証完了後に3並列（レポート・ダッシュボード・テナント管理）、レポート完了後に2並列（明細・ワークフロー）
@@ -155,10 +155,10 @@ Step 8 完了
 
 ## タスク詳細
 
-### 9-A: 認証
+### 10-A: 認証
 
 - **テストケース**: test_cases/auth.md（80件）
-- **入力**: openapi.yaml §認証, db_schema.md, authz.md, security.md, screens/auth-*.md, Step 8 のテストコード §認証
+- **入力**: openapi.yaml §認証, db_schema.md, authz.md, security.md, screens/auth-*.md, Step 9 のテストコード §認証
 - **出力**: `apps/api/internal/` §認証, `apps/web/src/features/auth/`
 - **実装フロー**:
   1. BE 実装: POST /auth/signup, login, refresh, logout, GET /auth/me、パスワードハッシュ（Argon2id）、JWT 発行（RS256）
@@ -167,10 +167,10 @@ Step 8 完了
   - test_cases/auth.md の全テストケースが通過している
   - signup → login → refresh → logout の一連フローが API + UI で通る
 
-### 9-B: レポート
+### 10-B: レポート
 
 - **テストケース**: test_cases/reports.md（90件）
-- **入力**: openapi.yaml §レポート, db_schema.md, authz.md, state_machine.md, screens/expenses.md §レポート, Step 8 のテストコード §レポート
+- **入力**: openapi.yaml §レポート, db_schema.md, authz.md, state_machine.md, screens/report-list.md, screens/report-create.md, screens/report-detail.md, screens/report-edit.md, Step 9 のテストコード §レポート
 - **出力**: `apps/api/internal/` §レポート, `apps/web/src/features/expenses/` §レポート
 - **実装フロー**:
   1. BE 実装: GET/POST/PUT/DELETE /reports、状態遷移ロジック
@@ -179,10 +179,10 @@ Step 8 完了
   - test_cases/reports.md の全テストケースが通過している
   - 不正な状態遷移で 422 を返す
 
-### 9-C: ダッシュボード
+### 10-C: ダッシュボード
 
 - **テストケース**: test_cases/dashboard.md（25件）
-- **入力**: openapi.yaml §ダッシュボード, screens/expenses.md §ダッシュボード, Step 8 のテストコード §ダッシュボード
+- **入力**: openapi.yaml §ダッシュボード, screens/dashboard.md, Step 9 のテストコード §ダッシュボード
 - **出力**: `apps/api/internal/` §ダッシュボード, `apps/web/src/features/expenses/` §ダッシュボード
 - **実装フロー**:
   1. BE 実装: GET /dashboard
@@ -190,10 +190,10 @@ Step 8 完了
 - **完了条件**:
   - test_cases/dashboard.md の全テストケースが通過している
 
-### 9-D: テナント管理
+### 10-D: テナント管理
 
 - **テストケース**: test_cases/tenant.md（11件）
-- **入力**: openapi.yaml §テナント, authz.md, screens/expenses.md §テナント管理, Step 8 のテストコード §テナント管理
+- **入力**: openapi.yaml §テナント, authz.md, screens/admin-tenant.md, screens/admin-all-reports.md, Step 9 のテストコード §テナント管理
 - **出力**: `apps/api/internal/` §テナント, `apps/web/src/features/admin/`
 - **実装フロー**:
   1. BE 実装: GET /tenant, GET /tenant/members
@@ -201,10 +201,10 @@ Step 8 完了
 - **完了条件**:
   - test_cases/tenant.md の全テストケースが通過している
 
-### 9-E: 明細
+### 10-E: 明細
 
 - **テストケース**: test_cases/items.md（75件）
-- **入力**: openapi.yaml §明細, db_schema.md, screens/expenses.md §明細, Step 8 のテストコード §明細
+- **入力**: openapi.yaml §明細, db_schema.md, screens/report-detail.md（明細セクション）, Step 9 のテストコード §明細
 - **出力**: `apps/api/internal/` §明細, `apps/web/src/features/expenses/` §明細
 - **実装フロー**:
   1. BE 実装: GET/POST/PUT/DELETE /reports/:id/items
@@ -212,10 +212,10 @@ Step 8 完了
 - **完了条件**:
   - test_cases/items.md の全テストケースが通過している
 
-### 9-F: ワークフロー
+### 10-F: ワークフロー
 
 - **テストケース**: test_cases/workflow.md（62件）
-- **入力**: openapi.yaml §ワークフロー, authz.md, state_machine.md, screens/approvals.md, Step 8 のテストコード §ワークフロー
+- **入力**: openapi.yaml §ワークフロー, authz.md, state_machine.md, screens/workflow-pending.md, screens/workflow-payable.md, Step 9 のテストコード §ワークフロー
 - **出力**: `apps/api/internal/` §ワークフロー, `apps/web/src/features/approvals/`
 - **実装フロー**:
   1. BE 実装: POST /reports/:id/submit, approve, reject, mark-paid、GET /workflow/pending, /workflow/payable
@@ -224,10 +224,10 @@ Step 8 完了
   - test_cases/workflow.md の全テストケースが通過している
   - 権限外ロールで 403、不正遷移で 422 を返す
 
-### 9-G: 添付ファイル
+### 10-G: 添付ファイル
 
 - **テストケース**: test_cases/attachments.md（54件）
-- **入力**: openapi.yaml §添付, files.md, db_schema.md, authz.md, screens/attachments.md, Step 8 のテストコード §添付ファイル
+- **入力**: openapi.yaml §添付, files.md, db_schema.md, authz.md, screens/report-detail.md（添付セクション）, Step 9 のテストコード §添付ファイル
 - **出力**: `apps/api/internal/` §添付, `apps/web/src/features/expenses/` §添付
 - **実装フロー**:
   1. BE 実装: 署名付き URL 発行 API、S3 クライアント、バリデーション

@@ -137,8 +137,8 @@ Step 7 の作業計画レビューでは、少なくとも以下を確認する�
 
 ## 関連文書
 
-- `ai-dev-framework/guide/work-breakdown/step7-foundation.md`
-- `ai-dev-framework/guide/work-breakdown/step8-test-implementation.md`
-- `ai-dev-framework/guide/work-breakdown/step9-feature-implementation.md`
+- `ai-dev-framework/guide/work-breakdown/step8-foundation.md`
+- `ai-dev-framework/guide/work-breakdown/step9-test-implementation.md`
+- `ai-dev-framework/guide/work-breakdown/step10-feature-implementation.md`
 - `ai-dev-framework/guide/review-input-index.md`
 - `.claude/rules/workflow.md`

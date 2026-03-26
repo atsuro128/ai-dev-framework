@@ -189,7 +189,7 @@ Lead
 
 ### 機能実装（機能単位で繰り返し）
 
-各機能について、`work-breakdown/step8-test-implementation.md` と `work-breakdown/step9-feature-implementation.md` の依存順に従って進める:
+各機能について、`work-breakdown/step9-test-implementation.md` と `work-breakdown/step10-feature-implementation.md` の依存順に従って進める:
 
 ```
 Lead
