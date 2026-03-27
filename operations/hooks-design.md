@@ -99,7 +99,6 @@ PreToolUse / PostToolUse 追加フィールド:
 ### 理由
 
 - **速度**: Claude Code hooks は Edit/Write のたびに実行され、AI の作業速度が低下する。git pre-commit hook ならコミット時の1回で済み、編集中は影響がない
-- **必要性**: 1人 + AI 開発では、Claude Code hooks が解決する「チーム内の一貫性」の問題がそもそも発生しない
 - **シンプルさ**: git pre-commit hook はシェルスクリプト1つで完結する。Claude Code hooks の設定・matcher・exit code 管理に比べて保守が容易
 
 ### Claude Code hooks を使う場面
