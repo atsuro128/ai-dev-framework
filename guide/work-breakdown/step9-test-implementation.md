@@ -24,7 +24,7 @@ Step 6 で設計したテストケース（test_cases/*.md）を実際のテス�
 | 状態遷移設計 | `deliverables/docs/20_domain/state_machine.md` |
 | 添付ファイル設計 | `deliverables/docs/50_detail_design/files.md` |
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` |
-| Step 8 のスケルトン | `expense-saas/apps/` |
+| Step 8 のスケルトン | `expense-saas/` |
 
 ## チケット起票手順
 
@@ -77,8 +77,8 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 | 成果物 | 出力先 | 作成タスク |
 |--------|--------|-----------|
-| Go テストコード | `expense-saas/apps/api/` 内各所 | 9-A〜9-G |
-| フロントエンドテストコード | `expense-saas/apps/web/` 内各所 | 9-A〜9-G |
+| Go テストコード | `expense-saas/internal/` 内各所 | 9-A〜9-G |
+| フロントエンドテストコード | `expense-saas/frontend/` 内各所 | 9-A〜9-G |
 
 ---
 
@@ -117,7 +117,7 @@ Step 8 完了
 
 - **テストケース**: test_cases/auth.md（80件）
 - **入力**: auth.md, openapi.yaml §認証, security.md
-- **出力**: Go テストコード（`apps/api/internal/` §認証）、フロントエンドテストコード
+- **出力**: Go テストコード（`internal/` §認証）、フロントエンドテストコード
 - **作業内容**:
   - 単体テスト: Argon2id ハッシュ/検証、JWT 生成/検証
   - 統合テスト: 各認証エンドポイント、無効トークンで 401

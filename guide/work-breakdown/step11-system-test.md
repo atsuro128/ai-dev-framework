@@ -15,7 +15,7 @@
 | API 契約 | `deliverables/docs/50_detail_design/openapi.yaml` |
 | 認可設計 | `deliverables/docs/50_detail_design/authz.md` |
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` |
-| 全機能の実装コード | `expense-saas/apps/` |
+| 全機能の実装コード | `expense-saas/` |
 | 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` |
 
 

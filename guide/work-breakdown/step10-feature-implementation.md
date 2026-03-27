@@ -28,7 +28,7 @@ Step 9 で実装した失敗するテストを全て通す。テストケース�
 | テストケース（ワークフロー） | `deliverables/docs/60_test/test_cases/workflow.md` |
 | テストケース（ダッシュボード） | `deliverables/docs/60_test/test_cases/dashboard.md` |
 | テストケース（テナント管理） | `deliverables/docs/60_test/test_cases/tenant.md` |
-| Step 9 のテストコード | `expense-saas/apps/` |
+| Step 9 のテストコード | `expense-saas/` |
 
 ## チケット起票手順
 
@@ -113,8 +113,8 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 | 成果物 | 出力先 | 作成タスク |
 |--------|--------|-----------|
-| バックエンドコード（機能） | `expense-saas/apps/api/` | 各機能タスク |
-| フロントエンドコード（機能） | `expense-saas/apps/web/` | 各機能タスク |
+| バックエンドコード（機能） | `expense-saas/internal/` | 各機能タスク |
+| フロントエンドコード（機能） | `expense-saas/frontend/` | 各機能タスク |
 
 ---
 
@@ -153,7 +153,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/auth.md（80件）
 - **入力**: openapi.yaml §認証, db_schema.md, authz.md, security.md, screens/auth-*.md, Step 9 のテストコード §認証
-- **出力**: `apps/api/internal/` §認証, `apps/web/src/features/auth/`
+- **出力**: `internal/` §認証, `frontend/src/features/auth/`
 - **実装フロー**:
   1. BE 実装: POST /auth/signup, login, refresh, logout, GET /auth/me、パスワードハッシュ（Argon2id）、JWT 発行（RS256）
   2. FE 実装: ログイン・サインアップ・パスワードリセット画面、JWT 管理、ルーティングガード
@@ -165,7 +165,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/reports.md（90件）
 - **入力**: openapi.yaml §レポート, db_schema.md, authz.md, state_machine.md, screens/report-list.md, screens/report-create.md, screens/report-detail.md, screens/report-edit.md, Step 9 のテストコード §レポート
-- **出力**: `apps/api/internal/` §レポート, `apps/web/src/features/expenses/` §レポート
+- **出力**: `internal/` §レポート, `frontend/src/features/expenses/` §レポート
 - **実装フロー**:
   1. BE 実装: GET/POST/PUT/DELETE /reports、状態遷移ロジック
   2. FE 実装: レポート一覧・作成/編集・詳細画面
@@ -177,7 +177,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/dashboard.md（25件）
 - **入力**: openapi.yaml §ダッシュボード, screens/dashboard.md, Step 9 のテストコード §ダッシュボード
-- **出力**: `apps/api/internal/` §ダッシュボード, `apps/web/src/features/expenses/` §ダッシュボード
+- **出力**: `internal/` §ダッシュボード, `frontend/src/features/expenses/` §ダッシュボード
 - **実装フロー**:
   1. BE 実装: GET /dashboard
   2. FE 実装: ダッシュボード画面
@@ -188,7 +188,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/tenant.md（11件）
 - **入力**: openapi.yaml §テナント, authz.md, screens/admin-tenant.md, screens/admin-all-reports.md, Step 9 のテストコード §テナント管理
-- **出力**: `apps/api/internal/` §テナント, `apps/web/src/features/admin/`
+- **出力**: `internal/` §テナント, `frontend/src/features/admin/`
 - **実装フロー**:
   1. BE 実装: GET /tenant, GET /tenant/members
   2. FE 実装: テナント管理画面（Admin 専用）
@@ -199,7 +199,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/items.md（75件）
 - **入力**: openapi.yaml §明細, db_schema.md, screens/report-detail.md（明細セクション）, Step 9 のテストコード §明細
-- **出力**: `apps/api/internal/` §明細, `apps/web/src/features/expenses/` §明細
+- **出力**: `internal/` §明細, `frontend/src/features/expenses/` §明細
 - **実装フロー**:
   1. BE 実装: GET/POST/PUT/DELETE /reports/:id/items
   2. FE 実装: 明細追加/編集画面
@@ -210,7 +210,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/workflow.md（62件）
 - **入力**: openapi.yaml §ワークフロー, authz.md, state_machine.md, screens/workflow-pending.md, screens/workflow-payable.md, Step 9 のテストコード §ワークフロー
-- **出力**: `apps/api/internal/` §ワークフロー, `apps/web/src/features/approvals/`
+- **出力**: `internal/` §ワークフロー, `frontend/src/features/approvals/`
 - **実装フロー**:
   1. BE 実装: POST /reports/:id/submit, approve, reject, mark-paid、GET /workflow/pending, /workflow/payable
   2. FE 実装: 承認キュー画面、承認/却下アクション、却下理由入力
@@ -222,7 +222,7 @@ Step 9 完了
 
 - **テストケース**: test_cases/attachments.md（54件）
 - **入力**: openapi.yaml §添付, files.md, db_schema.md, authz.md, screens/report-detail.md（添付セクション）, Step 9 のテストコード §添付ファイル
-- **出力**: `apps/api/internal/` §添付, `apps/web/src/features/expenses/` §添付
+- **出力**: `internal/` §添付, `frontend/src/features/expenses/` §添付
 - **実装フロー**:
   1. BE 実装: 署名付き URL 発行 API、S3 クライアント、バリデーション
   2. FE 実装: 添付エリア（アップロード・プレビュー・削除）
