@@ -1,34 +1,60 @@
 # Step 10: 機能実装 — 作業分解
 
-## 概要
+## 目的
 
-Step 9 で実装した失敗するテストを全て通す。テストケースファイル単位で BE 実装 → FE 実装を進める。
+Step 9 で実装した失敗するテストを全て通す。テストケースファイル単位でバックエンド実装 → フロントエンド実装を進める。
 
-## 前提
+## この Step で決めること
 
-### 上流成果物（入力）
+- 各機能の実装方針（テストケースファイルを入力として、バックエンド → フロントエンドの順に進める）
+- バックエンド / フロントエンドの実装順序と依存関係（認証基盤を先行し、その後を並列化）
+- 共通基盤（ミドルウェア、共通エラー処理、API 定義生成物、共通 UI 基盤）の変更可否の判断基準
+- レビュー依頼タイミングと統合確認の実施基準
+
+## 上流成果物（入力）
+
+| 成果物 | パス | 用途 |
+|--------|------|------|
+| アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` | レイヤー構成・テナント分離方式の確認 |
+| 画面一覧 | `deliverables/docs/40_basic_design/screens.md` | 実装対象画面の確認 |
+| 画面遷移図 | `deliverables/docs/40_basic_design/ui_flow.md` | 画面間遷移の実装根拠 |
+| 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` | フロントエンド実装の仕様 |
+| DB スキーマ | `deliverables/docs/50_detail_design/db_schema.md` | クエリ・マイグレーションの根拠 |
+| API 契約 | `deliverables/docs/50_detail_design/openapi.yaml` | バックエンド API 実装の仕様 |
+| 認可設計 | `deliverables/docs/50_detail_design/authz.md` | 権限チェック実装の根拠 |
+| 状態遷移設計 | `deliverables/docs/20_domain/state_machine.md` | ワークフロー・状態遷移ロジックの根拠 |
+| 添付ファイル設計 | `deliverables/docs/50_detail_design/files.md` | ファイルアップロード実装の仕様 |
+| セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | 認証・セキュリティ要件の根拠 |
+| テスト戦略 | `deliverables/docs/60_test/test_strategy.md` | テスト方針・品質基準の確認 |
+| テストケース（認証） | `deliverables/docs/60_test/test_cases/auth.md` | 10-A の実装完了判定基準 |
+| テストケース（レポート） | `deliverables/docs/60_test/test_cases/reports.md` | 10-B の実装完了判定基準 |
+| テストケース（明細） | `deliverables/docs/60_test/test_cases/items.md` | 10-E の実装完了判定基準 |
+| テストケース（添付） | `deliverables/docs/60_test/test_cases/attachments.md` | 10-G の実装完了判定基準 |
+| テストケース（ワークフロー） | `deliverables/docs/60_test/test_cases/workflow.md` | 10-F の実装完了判定基準 |
+| テストケース（ダッシュボード） | `deliverables/docs/60_test/test_cases/dashboard.md` | 10-C の実装完了判定基準 |
+| テストケース（テナント管理） | `deliverables/docs/60_test/test_cases/tenant.md` | 10-D の実装完了判定基準 |
+| Step 9 のテストコード | バックエンド / フロントエンドディレクトリ | 各機能実装の完了判定（テスト通過） |
+
+## 成果物（出力）
 
 | 成果物 | パス |
 |--------|------|
-| アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` |
-| 画面一覧 | `deliverables/docs/40_basic_design/screens.md` |
-| 画面遷移図 | `deliverables/docs/40_basic_design/ui_flow.md` |
-| 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` |
-| DB スキーマ | `deliverables/docs/50_detail_design/db_schema.md` |
-| OpenAPI | `deliverables/docs/50_detail_design/openapi.yaml` |
-| 認可設計 | `deliverables/docs/50_detail_design/authz.md` |
-| 状態遷移設計 | `deliverables/docs/20_domain/state_machine.md` |
-| 添付ファイル設計 | `deliverables/docs/50_detail_design/files.md` |
-| セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` |
-| テスト戦略 | `deliverables/docs/60_test/test_strategy.md` |
-| テストケース（認証） | `deliverables/docs/60_test/test_cases/auth.md` |
-| テストケース（レポート） | `deliverables/docs/60_test/test_cases/reports.md` |
-| テストケース（明細） | `deliverables/docs/60_test/test_cases/items.md` |
-| テストケース（添付） | `deliverables/docs/60_test/test_cases/attachments.md` |
-| テストケース（ワークフロー） | `deliverables/docs/60_test/test_cases/workflow.md` |
-| テストケース（ダッシュボード） | `deliverables/docs/60_test/test_cases/dashboard.md` |
-| テストケース（テナント管理） | `deliverables/docs/60_test/test_cases/tenant.md` |
-| Step 9 のテストコード | `expense-saas/` |
+| バックエンドコード（機能） | バックエンドディレクトリ内各機能モジュール |
+| フロントエンドコード（機能） | フロントエンドディレクトリ内各機能モジュール |
+
+## タスクカテゴリと導出ルール
+
+テストケースファイル単位で機能タスクを導出する。各テストケースファイルが 1 タスクに対応する。
+
+| # | カテゴリ | 導出元 | 何を作るか |
+|---|---------|--------|-----------|
+| 1 | 認証 | test_cases/auth.md, openapi.yaml §認証, security.md | 認証 API（登録・ログイン・リフレッシュ・ログアウト）、認証 UI（ログイン・サインアップ画面） |
+| 2 | レポート | test_cases/reports.md, openapi.yaml §レポート, state_machine.md | レポート CRUD API、状態遷移ロジック、レポート一覧・作成・詳細画面 |
+| 3 | ダッシュボード | test_cases/dashboard.md, openapi.yaml §ダッシュボード | ダッシュボード集計 API、ダッシュボード画面 |
+| 4 | テナント管理 | test_cases/tenant.md, openapi.yaml §テナント, authz.md | テナント・メンバー参照 API、テナント管理画面 |
+| 5 | 明細 | test_cases/items.md, openapi.yaml §明細 | 明細 CRUD API、明細追加・編集 UI |
+| 6 | ワークフロー | test_cases/workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md | 申請・承認・却下・支払 API、承認キュー画面 |
+| 7 | 添付ファイル | test_cases/attachments.md, openapi.yaml §添付, files.md | 署名付き URL 発行 API、オブジェクトストレージクライアント、添付 UI |
 
 ## チケット起票手順
 
@@ -36,28 +62,37 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 1. 本 work-breakdown の「タスク一覧」から起票対象の成果物を確認する
 2. 各成果物について、チケットテンプレート（`templates/ticket-template.md`）に従いチケットファイルを作成する
-   - 「責務」欄: 本 work-breakdown の「各成果物の責務」から該当成果物の内容を転記する
-   - 「入力」欄: 本 work-breakdown の「上流入力」と各成果物の責務定義を参照し、上流成果物の具体的なセクション・IDを記載する
+   - 「責務」欄: 本 work-breakdown の「タスクカテゴリと導出ルール」から該当成果物の内容を転記する
+   - 「入力」欄: 本 work-breakdown の「上流成果物（入力）」と各成果物の責務定義を参照し、上流成果物の具体的なセクション・ID を記載する
    - 「完了条件」欄: 本 work-breakdown の「完了条件」から該当成果物に関する条件を抽出する
    - 「テンプレート」欄: 出力フォーマットのテンプレートがあれば記載する
    - 「依存」欄: 本 work-breakdown の「タスク一覧」の依存列を参照する
 3. `progress-management/progress.md` の該当 Step セクションにチケット一覧と状態を記載する
 
-### 完了条件（Step 全体）
+## 作業ルール（並列実装向け）
+
+- 各機能タスクは `1 テストケースファイル = 1 実装担当` を原則とする
+- 進行順は `バックエンド実装 -> バックエンドレビュー完了 -> フロントエンド実装 -> フロントエンドレビュー完了 -> 統合確認` とし、未レビューのまま次段階へ進めない
+- 各担当は、対応する Step 9 のテストを通すことをタスク完了条件に含める
+- 共通基盤（ミドルウェア、共通エラー処理、API 定義生成物、共通 UI 基盤）の変更は、機能タスク内で独断変更せず Lead 判断で扱う
+- レビュー依頼時には、変更した API、変更した画面、追加した共通部品、他タスクへの影響を明記する
+- マージ順は依存グラフに従う。依存先タスクの変更を取り込んだ場合、対象テストを再実行する
+
+## 完了条件
 
 - 10-A〜10-G の全テストケースが通過している
 - 申請 → 承認 → 支払の一連フローが API + UI で通る
 
-### 作業ルール（並列実装向け）
+## 品質ゲート
 
-- 各機能タスクは `1 テストケースファイル = 1 実装担当` を原則とする
-- 進行順は `BE 実装 -> BE レビュー完了 -> FE 実装 -> FE レビュー完了 -> 統合確認` とし、未レビューのまま次段階へ進めない
-- 各担当は、対応する Step 9 のテストを通すことをタスク完了条件に含める
-- 共通基盤（ミドルウェア、共通エラー処理、OpenAPI 生成物、共通 UI 基盤）の変更は、機能タスク内で独断変更せず Lead 判断で扱う
-- レビュー依頼時には、変更した API、変更した画面、追加した共通部品、他タスクへの影響を明記する
-- マージ順は依存グラフに従う。依存先タスクの変更を取り込んだ場合、対象テストを再実行する
-
----
+- PASS 条件:
+  - 全機能（10-A〜10-G）のテストケースが通過している
+  - Step 11（システムテスト・UAT）の担当が、横断テストを即座に開始できる状態になっている（デプロイ可能な状態のコードが存在する）
+  - 共通基盤の利用方式が全機能で統一されている
+- FAIL 条件:
+  - 未通過のテストケースが残っている
+  - 申請 → 承認 → 支払の一連フローが通らない
+  - 機能間で共通基盤の使用方式が統一されていない
 
 ## レビュー観点
 
@@ -68,17 +103,17 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 ### 全タスク共通
 
 #### 1. 設計準拠性
-- 実装が上流設計（OpenAPI, db_schema, authz, security, files, screens/*.md）の仕様どおりであるか
-- テナント分離の二重保証（アプリ層 WHERE + RLS）が全クエリで実装されているか
-- レイヤー構成（Handler → Service → Domain → Repository）が `architecture.md` に従っているか
-- Step 8（基盤構築）で固定した共通契約（エラー形式、認証/テナントコンテキスト、RBAC 入口、OpenAPI 生成物の責務境界、共通 UI/API 基盤）から逸脱していないか
+- 実装が上流設計（openapi.yaml, db_schema.md, authz.md, security.md, files.md, screens/*.md）の仕様どおりであるか
+- テナント分離の二重保証（アプリ層条件 + データベース強制分離）が全クエリで実装されているか
+- レイヤー構成（ハンドラ層 → サービス層 → ドメイン層 → リポジトリ層）が `architecture.md` に従っているか
+- Step 8（基盤構築）で固定した共通契約（エラー形式、認証/テナントコンテキスト、認可入口、API 定義生成物の責務境界、共通 UI/API 基盤）から逸脱していないか
 
 #### 2. セキュリティ
 - SQL インジェクション対策（プレースホルダの使用）
-- JWT 検証がミドルウェアで全保護エンドポイントに適用されているか
-- パスワードが Argon2id でハッシュされているか
+- 認証検証がミドルウェアで全保護エンドポイントに適用されているか
+- パスワードが設計文書どおりの方式でハッシュされているか
 - セキュリティヘッダーが `security.md` どおりに設定されているか
-- RLS のコンテキスト設定（`SET LOCAL app.current_tenant`）が同一コネクション・同一トランザクションで実行されているか
+- テナントコンテキスト設定が同一コネクション・同一トランザクション内で実行されているか
 - 監査ログ・運用ログ・メトリクス等、上流で要求された観測性が欠落していないか
 
 #### 3. テスト品質
@@ -89,48 +124,45 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 ### 段階別レビュー
 
-#### 4. BE レビュー
-- API 入出力、HTTP ステータス、エラーコード形式が OpenAPI と一致しているか
+#### 4. バックエンドレビュー
+- API 入出力、HTTP ステータス、エラーコード形式が openapi.yaml と一致しているか
 - ドメインルール・認可・状態遷移・テナント分離がバックエンド単体で成立しているか
 - 共通基盤への変更が必要な場合、その影響範囲が明示され独断変更になっていないか
 
-#### 5. FE レビュー
+#### 5. フロントエンドレビュー
 - 画面仕様（`screens/*.md`）どおりの UI が実装されているか
 - API クライアント、認証トークン管理、共通エラーハンドリングの利用方式が Step 8（基盤構築）の基盤と一致しているか
 - 権限不足・入力エラー・状態遷移エラーなどの表示が仕様どおりユーザーに伝わるか
 
 #### 6. 統合確認
-- BE / FE を通した主要フローが成立しているか
+- バックエンド / フロントエンドを通した主要フローが成立しているか
 - 不正な状態遷移で 422 を返すか
 - 権限外ロールで 403 を返すか
 - テナント境界越えで 404 を返すか
 - API 契約・UI・テスト・ログ出力の間に食い違いがないか
 - 共通基盤の利用方式が他機能と一致しているか
 
----
+## 次 Step への受け渡し契約
 
-## 成果物ファイルの扱い
-
-| 成果物 | 出力先 | 作成タスク |
-|--------|--------|-----------|
-| バックエンドコード（機能） | `expense-saas/internal/` | 各機能タスク |
-| フロントエンドコード（機能） | `expense-saas/frontend/` | 各機能タスク |
-
----
+- Step 11（システムテスト・UAT）へ渡すもの:
+  - 全機能（10-A〜10-G）の実装済みコード（バックエンド・フロントエンド）
+  - 全テストケース通過済みの状態
+  - デプロイ可能な状態のコードベース
+- Step 11 が進めてよい条件:
+  - 10-A〜10-G の全テストケースが通過していること
+  - 申請 → 承認 → 支払の一連フローが API + UI で通ること
 
 ## タスク一覧
 
-各機能タスクはテストケースファイル単位。テストは Step 9 で実装済みなので、BE 実装 → FE 実装の2ステップで進める。
-
-| ID | タスク | テストケース | 依存 | 状態 |
-|----|--------|-------------|------|------|
-| 10-A | 認証 | auth.md（80件） | Step 9 完了（9-A） | 未着手 |
-| 10-B | レポート | reports.md（90件） | 10-A | 未着手 |
-| 10-C | ダッシュボード | dashboard.md（25件） | 10-A | 未着手 |
-| 10-D | テナント管理 | tenant.md（11件） | 10-A | 未着手 |
-| 10-E | 明細 | items.md（75件） | 10-B | 未着手 |
-| 10-F | ワークフロー | workflow.md（62件） | 10-B | 未着手 |
-| 10-G | 添付ファイル | attachments.md（54件） | 10-E | 未着手 |
+| ID | タスク | 入力 | 出力 | 依存 | 並列可 | 状態 |
+|----|--------|------|------|------|--------|------|
+| 10-A | 認証 | openapi.yaml §認証, db_schema.md, authz.md, security.md, screens/auth-*.md, テストコード §認証 | バックエンドコード §認証, フロントエンドコード §認証 | Step 9 完了（9-A） | — | 未着手 |
+| 10-B | レポート | openapi.yaml §レポート, db_schema.md, authz.md, state_machine.md, screens/report-*.md, テストコード §レポート | バックエンドコード §レポート, フロントエンドコード §レポート | 10-A | 10-C, 10-D と | 未着手 |
+| 10-C | ダッシュボード | openapi.yaml §ダッシュボード, screens/dashboard.md, テストコード §ダッシュボード | バックエンドコード §ダッシュボード, フロントエンドコード §ダッシュボード | 10-A | 10-B, 10-D と | 未着手 |
+| 10-D | テナント管理 | openapi.yaml §テナント, authz.md, screens/admin-*.md, テストコード §テナント管理 | バックエンドコード §テナント, フロントエンドコード §テナント管理 | 10-A | 10-B, 10-C と | 未着手 |
+| 10-E | 明細 | openapi.yaml §明細, db_schema.md, screens/report-detail.md §明細, テストコード §明細 | バックエンドコード §明細, フロントエンドコード §明細 | 10-B | 10-F と | 未着手 |
+| 10-F | ワークフロー | openapi.yaml §ワークフロー, authz.md, state_machine.md, screens/workflow-*.md, テストコード §ワークフロー | バックエンドコード §ワークフロー, フロントエンドコード §ワークフロー | 10-B | 10-E と | 未着手 |
+| 10-G | 添付ファイル | openapi.yaml §添付, files.md, db_schema.md, authz.md, screens/report-detail.md §添付, テストコード §添付ファイル | バックエンドコード §添付, フロントエンドコード §添付 | 10-E | — | 未着手 |
 
 ### 依存グラフ
 
@@ -147,85 +179,94 @@ Step 9 完了
 
 ---
 
+## 成果物ファイルの扱い
+
+| 成果物カテゴリ | 配置先 | 作成タスク |
+|----------------|--------|-----------|
+| バックエンドコード（機能） | バックエンドディレクトリ内各機能モジュール | 各機能タスク |
+| フロントエンドコード（機能） | フロントエンドディレクトリ内各機能モジュール | 各機能タスク |
+
+---
+
 ## タスク詳細
 
 ### 10-A: 認証
 
-- **テストケース**: test_cases/auth.md（80件）
+- **テストケース**: test_cases/auth.md
 - **入力**: openapi.yaml §認証, db_schema.md, authz.md, security.md, screens/auth-*.md, Step 9 のテストコード §認証
-- **出力**: `internal/` §認証, `frontend/src/features/auth/`
+- **出力**: バックエンドコード §認証, フロントエンドコード §認証
 - **実装フロー**:
-  1. BE 実装: POST /auth/signup, login, refresh, logout, GET /auth/me、パスワードハッシュ（Argon2id）、JWT 発行（RS256）
-  2. FE 実装: ログイン・サインアップ・パスワードリセット画面、JWT 管理、ルーティングガード
+  1. バックエンド実装: 認証 API（ユーザー登録・ログイン・トークンリフレッシュ・ログアウト・プロフィール取得）、パスワードハッシュ、トークン発行
+  2. フロントエンド実装: ログイン・サインアップ・パスワードリセット画面、トークン管理、ルーティングガード
 - **完了条件**:
   - test_cases/auth.md の全テストケースが通過している
-  - signup → login → refresh → logout の一連フローが API + UI で通る
+  - 登録 → ログイン → リフレッシュ → ログアウトの一連フローが API + UI で通る
 
 ### 10-B: レポート
 
-- **テストケース**: test_cases/reports.md（90件）
+- **テストケース**: test_cases/reports.md
 - **入力**: openapi.yaml §レポート, db_schema.md, authz.md, state_machine.md, screens/report-list.md, screens/report-create.md, screens/report-detail.md, screens/report-edit.md, Step 9 のテストコード §レポート
-- **出力**: `internal/` §レポート, `frontend/src/features/expenses/` §レポート
+- **出力**: バックエンドコード §レポート, フロントエンドコード §レポート
 - **実装フロー**:
-  1. BE 実装: GET/POST/PUT/DELETE /reports、状態遷移ロジック
-  2. FE 実装: レポート一覧・作成/編集・詳細画面
+  1. バックエンド実装: レポート CRUD API、状態遷移ロジック
+  2. フロントエンド実装: レポート一覧・作成/編集・詳細画面
 - **完了条件**:
   - test_cases/reports.md の全テストケースが通過している
   - 不正な状態遷移で 422 を返す
 
 ### 10-C: ダッシュボード
 
-- **テストケース**: test_cases/dashboard.md（25件）
+- **テストケース**: test_cases/dashboard.md
 - **入力**: openapi.yaml §ダッシュボード, screens/dashboard.md, Step 9 のテストコード §ダッシュボード
-- **出力**: `internal/` §ダッシュボード, `frontend/src/features/expenses/` §ダッシュボード
+- **出力**: バックエンドコード §ダッシュボード, フロントエンドコード §ダッシュボード
 - **実装フロー**:
-  1. BE 実装: GET /dashboard
-  2. FE 実装: ダッシュボード画面
+  1. バックエンド実装: ダッシュボード集計 API
+  2. フロントエンド実装: ダッシュボード画面
 - **完了条件**:
   - test_cases/dashboard.md の全テストケースが通過している
 
 ### 10-D: テナント管理
 
-- **テストケース**: test_cases/tenant.md（11件）
+- **テストケース**: test_cases/tenant.md
 - **入力**: openapi.yaml §テナント, authz.md, screens/admin-tenant.md, screens/admin-all-reports.md, Step 9 のテストコード §テナント管理
-- **出力**: `internal/` §テナント, `frontend/src/features/admin/`
+- **出力**: バックエンドコード §テナント, フロントエンドコード §テナント管理
 - **実装フロー**:
-  1. BE 実装: GET /tenant, GET /tenant/members
-  2. FE 実装: テナント管理画面（Admin 専用）
+  1. バックエンド実装: テナント参照 API、メンバー一覧 API
+  2. フロントエンド実装: テナント管理画面（管理者専用）
 - **完了条件**:
   - test_cases/tenant.md の全テストケースが通過している
 
 ### 10-E: 明細
 
-- **テストケース**: test_cases/items.md（75件）
+- **テストケース**: test_cases/items.md
 - **入力**: openapi.yaml §明細, db_schema.md, screens/report-detail.md（明細セクション）, Step 9 のテストコード §明細
-- **出力**: `internal/` §明細, `frontend/src/features/expenses/` §明細
+- **出力**: バックエンドコード §明細, フロントエンドコード §明細
 - **実装フロー**:
-  1. BE 実装: GET/POST/PUT/DELETE /reports/:id/items
-  2. FE 実装: 明細追加/編集画面
+  1. バックエンド実装: 明細 CRUD API
+  2. フロントエンド実装: 明細追加/編集画面
 - **完了条件**:
   - test_cases/items.md の全テストケースが通過している
 
 ### 10-F: ワークフロー
 
-- **テストケース**: test_cases/workflow.md（62件）
+- **テストケース**: test_cases/workflow.md
 - **入力**: openapi.yaml §ワークフロー, authz.md, state_machine.md, screens/workflow-pending.md, screens/workflow-payable.md, Step 9 のテストコード §ワークフロー
-- **出力**: `internal/` §ワークフロー, `frontend/src/features/approvals/`
+- **出力**: バックエンドコード §ワークフロー, フロントエンドコード §ワークフロー
 - **実装フロー**:
-  1. BE 実装: POST /reports/:id/submit, approve, reject, mark-paid、GET /workflow/pending, /workflow/payable
-  2. FE 実装: 承認キュー画面、承認/却下アクション、却下理由入力
+  1. バックエンド実装: 申請・承認・却下・支払 API、承認キュー・支払キュー取得 API
+  2. フロントエンド実装: 承認キュー画面、承認/却下アクション、却下理由入力
 - **完了条件**:
   - test_cases/workflow.md の全テストケースが通過している
   - 権限外ロールで 403、不正遷移で 422 を返す
 
 ### 10-G: 添付ファイル
 
-- **テストケース**: test_cases/attachments.md（54件）
+- **テストケース**: test_cases/attachments.md
 - **入力**: openapi.yaml §添付, files.md, db_schema.md, authz.md, screens/report-detail.md（添付セクション）, Step 9 のテストコード §添付ファイル
-- **出力**: `internal/` §添付, `frontend/src/features/expenses/` §添付
+- **出力**: バックエンドコード §添付, フロントエンドコード §添付
 - **実装フロー**:
-  1. BE 実装: 署名付き URL 発行 API、S3 クライアント、バリデーション
-  2. FE 実装: 添付エリア（アップロード・プレビュー・削除）
+  1. バックエンド実装: 署名付き URL 発行 API、オブジェクトストレージクライアント、バリデーション
+  2. フロントエンド実装: 添付エリア（アップロード・プレビュー・削除）
 - **完了条件**:
   - test_cases/attachments.md の全テストケースが通過している
 
