@@ -216,13 +216,18 @@ Step 4 で確定した画面一覧と画面遷移を元に、実装者・テス�
 - `authz.md`, `security.md`, `files.md`, `monitoring.md`: 各設計判断に対応する要件 ID・ルール ID を参照する
 - `screens/*.md`: 対応する UC-ID と要件 ID を冒頭に記載する
 
-## 作業計画
+## チケット起票手順
 
-Step 着手時にまず作業計画を立案し、以下に保存する。
+Step 着手時に、指揮役が以下の手順でチケットを起票し、progress.md に進捗一覧を記載する。
 
-- テンプレート: `templates/task-plan.md`
-- 配置先: `progress-management/task-plans/step5-detail-design.md`
-- 計画が確定してから成果物作成に入ること
+1. 本 work-breakdown の「タスク一覧」から起票対象の成果物を確認する
+2. 各成果物について、チケットテンプレート（`templates/ticket-template.md`）に従いチケットファイルを作成する
+   - 「責務」欄: 本 work-breakdown の「各成果物の責務」から該当成果物の内容を転記する
+   - 「入力」欄: 本 work-breakdown の「上流入力」と各成果物の責務定義を参照し、上流成果物の具体的なセクション・IDを記載する
+   - 「完了条件」欄: 本 work-breakdown の「完了条件」から該当成果物に関する条件を抽出する
+   - 「テンプレート」欄: 出力フォーマットのテンプレートがあれば記載する（例: `templates/docs-v2/50_detail_design/screens/screen-detail-template.md`）
+   - 「依存」欄: 本 work-breakdown の「タスク一覧」の依存列を参照する
+3. `progress-management/progress.md` の該当 Step セクションにチケット一覧と状態を記載する
 
 ## 完了条件
 

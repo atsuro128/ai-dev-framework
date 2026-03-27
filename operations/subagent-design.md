@@ -5,7 +5,7 @@
 Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロール）** に対応したカスタムサブエージェント（全15体）を `.claude/agents/` に配置する。
 計画者・設計者・実装者・レビュー者の役割分担で、並列化・品質ゲート・専門性の分離を実現する。
 
-> この文書はエージェント設計のカタログであり、実運用の固定手順ではない。実際の起用有無・順序・役割分担は `work-breakdown/` と `task-plans/` を正とする。
+> この文書はエージェント設計のカタログであり、実運用の固定手順ではない。実際の起用有無・順序・役割分担は `work-breakdown/` と `progress.md`（チケット一覧）を正とする。
 
 ---
 
@@ -15,7 +15,7 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 
 | # | Agent | Role | Model | 権限 | 配置ファイル |
 |---|-------|------|-------|------|------------|
-| 1 | `design-architect` | 計画者・統合者 | opus | Write（計画ファイル + 統合成果物） | `.claude/agents/design-architect.md` |
+| 1 | `design-architect` | 計画者・統合者 | opus | Write（統合成果物）+ チケット起票支援 | `.claude/agents/design-architect.md` |
 | 2 | `basic-designer` | 基本設計者 | opus | Write | `.claude/agents/basic-designer.md` |
 | 3 | `detail-designer` | 詳細設計者 | opus | Write | `.claude/agents/detail-designer.md` |
 | 4 | `db-designer` | DB設計者 | opus | Write | `.claude/agents/db-designer.md` |
@@ -26,7 +26,7 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 
 | # | Agent | Role | Model | 権限 | 配置ファイル |
 |---|-------|------|-------|------|------------|
-| 7 | `impl-architect` | 計画者 | opus | Write（計画ファイル）+ Bash | `.claude/agents/impl-architect.md` |
+| 7 | `impl-architect` | 計画者 | opus | Read-only + Bash（チケット起票支援） | `.claude/agents/impl-architect.md` |
 | 8 | `test-designer` | テスト設計者 | sonnet | Write | `.claude/agents/test-designer.md` |
 | 9 | `test-implementer` | テスト実装者 | sonnet | Write + Bash | `.claude/agents/test-implementer.md` |
 | 10 | `test-reviewer` | テストレビュー者 | sonnet | Read-only + Bash | `.claude/agents/test-reviewer.md` |
@@ -54,25 +54,21 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 ### 権限設計
 
 - **Read-only**: レビュー者（分析のみ、成果物は変更しない）
-- **Write（計画ファイル + 統合成果物）**: architect（タスク計画ファイル作成 + 最終統合）
+- **Write（統合成果物のみ）**: design-architect（最終統合。チケット起票は指揮役が行う）
 - **Write**: 設計者・実装者（成果物を作成・編集する）
 - **Bash**: 実装フェーズのエージェント（ビルド確認・テスト実行・静的解析に使用）
 
 ---
 
-## タスク実行計画
+## チケット管理
 
-Lead または計画用エージェントがタスク実行計画を永続ファイルとして作成する。指揮役はこのファイルを読んで状況を把握し、エージェントを起動する。
+指揮役が `progress.md` にチケットを起票・管理する。指揮役はチケット一覧を読んで状況を把握し、エージェントを起動する。
 
-```
-dev-journal/progress-management/task-plans/
-├── step5.md     # Lead または計画用エージェントが作成・更新
-└── step6-7.md   # Lead または計画用エージェントが作成・更新
-```
-
-- Step 4 は成果物が少なく task-plans 不要（work-breakdown にプロセスを記載）
-- セッション間の引き継ぎ: 新セッションの指揮役が計画ファイルを読むだけで復帰可能
-- 並列指揮役: 複数ターミナルの指揮役が同じ計画ファイルを参照し、タスクの重複を防ぐ
+- チケットテンプレート: `ai-dev-framework/templates/ticket-template.md`
+- チケット一覧の保存先: `dev-journal/progress-management/progress.md`
+- Step 4 は成果物が少なくチケット不要（work-breakdown にプロセスを記載）
+- セッション間の引き継ぎ: 新セッションの指揮役が `progress.md` のチケット一覧を読むだけで復帰可能
+- 並列指揮役: 複数ターミナルの指揮役が同じチケット一覧を参照し、作業の重複を防ぐ
 - 詳細なプロトコルは `subagent-workflow.md` を参照
 
 ---
@@ -95,7 +91,7 @@ Lead が basic-designer に直接委譲（architect 不要）
 ### Step 5: 詳細設計
 
 ```
-Lead または計画用エージェント: タスク分解・依存関係・受け入れ基準を策定
+指揮役: チケット起票（タスク分解・依存関係・受け入れ基準を progress.md に記載）
     ↓
 計画に従いタスクを実行:
   基盤タスク（DB・セキュリティ・監視）
@@ -110,7 +106,7 @@ design-cross-reviewer: 全機能横断 + 上流トレーサビリティ
 ### Step 6+: 実装フェーズ
 
 ```
-Lead または計画用エージェント: 実装タスク分解・依存関係整理・受け入れ基準
+指揮役: チケット起票（実装タスク分解・依存関係整理・受け入れ基準を progress.md に記載）
     ↓
 test-designer → test_strategy.md, test_cases.md
     ↓
@@ -143,7 +139,7 @@ impl-cross-reviewer: 全機能横断 + セキュリティ + 設計整合性
 | `/commit` | レビューエージェントの結果を確認してからコミットするフローに組み込み可能 |
 | `/codex-review` | Step 成果物完成後の外部レビュー。エージェントレビューは作業中の品質ゲート |
 | `/issue` | レビューエージェントが blocker を検出した場合、issue 起票につなげる |
-| `/plan` | Lead または計画用エージェントによるプラン策定の補助として機能 |
+| `/plan` | 指揮役によるチケット起票の補助として機能 |
 
 ---
 
