@@ -84,6 +84,33 @@ PreToolUse / PostToolUse 追加フィールド:
 
 ---
 
+## フォーマット・lint の責務分担
+
+### 方針
+
+フォーマットと lint は Claude Code hooks ではなく、git pre-commit hook と CI で行う。
+
+| 責務 | 担当 | タイミング |
+|------|------|-----------|
+| フォーマット（gofmt, prettier） | git pre-commit hook | コミット時に自動実行 |
+| lint（go vet, eslint, tsc） | CI（GitHub Actions） | push / PR 時に自動実行 |
+| 運用安全策（スコープ逸脱検知、未コミット検知） | Claude Code hooks | Edit/Write 時、Stop 時 |
+
+### 理由
+
+- **速度**: Claude Code hooks は Edit/Write のたびに実行され、AI の作業速度が低下する。git pre-commit hook ならコミット時の1回で済み、編集中は影響がない
+- **必要性**: 1人 + AI 開発では、Claude Code hooks が解決する「チーム内の一貫性」の問題がそもそも発生しない
+- **シンプルさ**: git pre-commit hook はシェルスクリプト1つで完結する。Claude Code hooks の設定・matcher・exit code 管理に比べて保守が容易
+
+### Claude Code hooks を使う場面
+
+Claude Code hooks はフォーマット・lint ではなく、**AI 固有の運用安全策**に限定する。具体的には、本プロジェクトでは以下の2つのみ:
+
+1. edit-scope-check: ソースコードのスコープ逸脱を警告
+2. stop-check: 未コミット変更がある状態での終了をブロック
+
+---
+
 ## 本プロジェクトの Hook 構成
 
 設定ファイル: `.claude/settings.json` の `hooks` セクション
