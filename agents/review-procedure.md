@@ -15,7 +15,7 @@
 - 並列着手条件や固定事項
 
 `ai-dev-framework/agents/` にある本手順は**汎用のレビュー手順**であり、Step 名・成果物構成・完了条件の詳細は各プロジェクト側定義を優先する。
-入力探索を短縮したい場合は、プロジェクト側のレビュー入力インデックス（例: `ai-dev-framework/guide/review-input-index.md`）を参照してよい。ただし、最終判定の正本は常に work-breakdown とする。
+レビュー対象の上流資料は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）の「上流成果物（入力）」セクションを参照すること。実装コードのレビュー時は `.claude/rules/implementation-refs.md` も参照すること。最終判定の正本は常に work-breakdown とする。
 
 | Step | 内容 | 主な対象ディレクトリ |
 |------|------|------------------|
