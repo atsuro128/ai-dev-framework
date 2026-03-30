@@ -2,7 +2,7 @@
 
 ## 基本方針
 
-基本方針（worktree 不使用・ブランチ戦略の宣言位置）は `.claude/rules/workflow.md` のブランチ運用セクションを参照。
+基本方針（worktree 不使用・ブランチ戦略の宣言位置）は `ai-dev-framework/guide/workflow.md` のブランチ運用セクションを参照。
 
 ## worktree が機能しない技術的理由
 
@@ -104,6 +104,6 @@ Step 8 のチケット起票後、少なくとも以下を確認する。
 
 ## 関連文書
 
-- `.claude/rules/workflow.md` — 基本方針・意思決定権限
+- `ai-dev-framework/guide/workflow.md` — 基本方針・意思決定権限
 - `ai-dev-framework/templates/ticket-template.md` — チケットテンプレート・命名規則
 - `ai-dev-framework/guide/work-breakdown/step*.md` — Step 別作業分解（上流成果物の正本）
