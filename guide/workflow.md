@@ -43,22 +43,7 @@
 
 ## Step 一覧と作業分解
 
-各 Step の成果物・完了条件・プロセスは work-breakdown を参照。
-
-| Step | 名称 | 作業分解 |
-|------|------|----------|
-| 0 | 事前準備 | `ai-dev-framework/guide/work-breakdown/step0-preparation.md` |
-| 1 | 要件定義 | `ai-dev-framework/guide/work-breakdown/step1-requirements.md` |
-| 2 | ドメイン設計 | `ai-dev-framework/guide/work-breakdown/step2-domain.md` |
-| 3 | アーキテクチャ設計 | `ai-dev-framework/guide/work-breakdown/step3-architecture.md` |
-| 4 | 基本設計 | `ai-dev-framework/guide/work-breakdown/step4-basic-design.md` |
-| 5 | 詳細設計 | `ai-dev-framework/guide/work-breakdown/step5-detail-design.md` |
-| 6 | テスト設計 | `ai-dev-framework/guide/work-breakdown/step6-testing.md` |
-| 7 | 運用設計 | `ai-dev-framework/guide/work-breakdown/step7-operations.md` |
-| 8 | 基盤構築 | `ai-dev-framework/guide/work-breakdown/step8-foundation.md` |
-| 9 | テストコード実装 | `ai-dev-framework/guide/work-breakdown/step9-test-implementation.md` |
-| 10 | 機能実装 | `ai-dev-framework/guide/work-breakdown/step10-feature-implementation.md` |
-| 11 | システムテスト・UAT | `ai-dev-framework/guide/work-breakdown/step11-system-test.md` |
+各 Step の成果物・完了条件・品質ゲート・プロセスは `ai-dev-framework/guide/work-breakdown/` 配下の `step{N}-*.md` を参照。
 
 ## 成果物作成フロー
 
@@ -90,17 +75,9 @@
 
 ## 品質ゲート判定基準
 
-唯一の判定基準: **この成果物の下流工程が、曖昧さや矛盾なく作業できるか**
+各 Step の work-breakdown に記載された品質ゲート（PASS/FAIL 条件）を参照すること。
 
-| 状況 | 判定 | アクション |
-|------|------|-----------|
-| 下流が曖昧さなく作業できる | PASS | 次のタスクに進む |
-| 下流が困る問題あり（修正可能） | FIX | 該当エージェントに修正指示 → 再レビュー |
-| 下流が困る問題あり（上流の問題） | ESCALATE | `/issue 起票` → ユーザーに判断を求める |
-| 下流に影響しない改善提案 | PASS with NOTE | 記録して次のタスクに進む |
-| 3回修正しても未解消 | ESCALATE | ユーザーにエスカレート |
-
-reviewer が blocker/warning とラベルした結果ではなく、指揮役がこの基準で最終判定する。
+reviewer / codex が blocker/warning とラベルした結果ではなく、指揮役が品質ゲート基準で最終判定する。
 
 ## ブランチ運用
 
