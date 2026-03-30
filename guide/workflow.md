@@ -75,12 +75,7 @@
 4. codex レビュー（/codex-review）
    - codex が review-findings/open/ に指摘を起票する
    ↓
-5. codex 指摘対応
-   - 修正した指摘 → pending-review/ に移動 → 修正コミット → codex に再レビュー依頼
-   - 対応不要の指摘 → 理由をファイルに記載 → pending-review/ に移動 → codex に判断を委ねる
-   - codex が解消を確認 → resolved/ に移動
-   - issue 化が必要なものは /issue で起票し、元の review-findings を削除（二重管理防止）
-   - FIX 判定後は必ず codex で再レビュー（指揮役の差分確認で PASS にしない）
+5. codex 指摘対応（/review-findings）
 ```
 
 ### PR フロー
