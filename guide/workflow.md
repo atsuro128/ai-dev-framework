@@ -70,6 +70,8 @@
    ↓
 2. 内部レビュー（カスタムエージェント）
    - 各 Step の work-breakdown に指定された reviewer エージェントを起動
+   - PR ベースの Step では PR 番号を渡す（reviewer は GitHub PR にコメント投稿）
+   - PR を使わない Step では reviewer は review-findings/ にファイル作成
    - 品質ゲート判定（下記基準）
    - blocker があれば修正 → 再レビュー（LGTM まで繰り返す）
    ↓
@@ -77,7 +79,8 @@
    ↓
 4. codex レビュー（/codex-review）
    - コミット後に実行
-   - 指摘は review-findings/open/ に起票される
+   - PR ベースの Step では PR にコメント投稿
+   - PR を使わない Step では review-findings/open/ に起票
    ↓
 5. 指摘対応
    - 修正 → 再レビュー（LGTM まで繰り返す）

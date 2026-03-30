@@ -4,49 +4,12 @@
 
 ### 1.1 対象成果物
 
-まず、対象プロジェクトの作業分解ファイル（`ai-dev-framework/guide/work-breakdown/pre-step-discovery.md`, `ai-dev-framework/guide/work-breakdown/step*.md` など、当該プロジェクトで採用している work-breakdown）を確認する。
-
-レビューでは、以下を **対象 Step の正本** として扱うこと。
-
-- 成果物
-- 完了条件
-- レビュー観点
-- 依存関係
-- 並列着手条件や固定事項
-
-`ai-dev-framework/agents/` にある本手順は**汎用のレビュー手順**であり、Step 名・成果物構成・完了条件の詳細は各プロジェクト側定義を優先する。
-レビュー対象の上流資料は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）の「上流成果物（入力）」セクションを参照すること。実装コードのレビュー時は `.claude/rules/implementation-refs.md` も参照すること。最終判定の正本は常に work-breakdown とする。
-
-| Step | 内容 | 主な対象ディレクトリ |
-|------|------|------------------|
-| Pre-Step | 構想整理・前提調査 | `dev-journal/deliverables/docs/pre_step/` |
-| 0 | 事前準備 | `dev-journal/deliverables/docs/`（00_goals, 01_glossary, 02_scope） |
-| 1 | 要件定義 | `dev-journal/deliverables/docs/10_requirements/` |
-| 2 | ドメイン設計 | `dev-journal/deliverables/docs/20_domain/` |
-| 3 | アーキテクチャ設計 | `dev-journal/deliverables/docs/30_arch/` |
-| 4 | 基本設計 | `dev-journal/deliverables/docs/40_basic_design/` |
-| 5 | 詳細設計 | `dev-journal/deliverables/docs/50_detail_design/` |
-| 6 | テスト設計 | `dev-journal/deliverables/docs/60_test/` |
-| 7 以降 | 実装系 Step | プロジェクトのアプリケーションコード、テストコード、CI/CD 設定、運用設定など |
-
-> Step 数・名称・分割はプロジェクトごとに異なってよい。上表は典型例であり、実際の判定は対象プロジェクトの work-breakdown に従うこと。
+成果物・完了条件・レビュー観点・依存関係の詳細は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）が**正本**。本手順はあくまで汎用手順であり、Step ごとの定義は work-breakdown を参照すること。
 
 ### 1.2 上流資料の確認（必須）
 
 レビュー対象の成果物を評価する前に、**上流ステップの成果物を読み込む**こと。
-成果物が上流の定義を正しく反映しているか（トレーサビリティ）を確認するために必要。
-
-| レビュー対象 Step | 読み込む上流資料 |
-|-----------------|---------------|
-| Pre-Step（構想整理・前提調査） | なし（最上流） |
-| 0（事前準備） | なし（最上流） |
-| 1（要件定義） | `docs/00_goals.md`, `docs/01_glossary.md`, `docs/02_scope.md` |
-| 2（ドメイン設計） | `docs/10_requirements/`（requirements, usecases, policies） |
-| 3（アーキテクチャ設計） | `docs/10_requirements/`（非機能要件）, `docs/20_domain/`（不変条件・集約設計） |
-| 4（基本設計） | `docs/10_requirements/usecases.md`, `docs/20_domain/state_machine.md`, `docs/30_arch/architecture.md` |
-| 5（詳細設計） | `docs/10_requirements/policies.md`, `docs/20_domain/`, `docs/30_arch/`, `docs/40_basic_design/` |
-| 6（テスト設計） | `docs/10_requirements/`（要件）, `docs/20_domain/`（不変条件）, `docs/50_detail_design/`（API・DB・認可） |
-| 7 以降（実装系） | 直近の設計成果物、テスト方針、対象 Step の直前 Step 成果物 |
+成果物が上流の定義を正しく反映しているか（トレーサビリティ）を確認するために必要。読み込む上流資料は、対象 Step の work-breakdown の「上流成果物（入力）」セクションを参照すること。
 
 実装系 Step では、少なくとも以下を確認する。
 
