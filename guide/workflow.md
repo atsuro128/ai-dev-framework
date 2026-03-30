@@ -70,25 +70,22 @@
    ↓
 1. 成果物作成（各 Step の担当エージェント）
    ↓
-2. 内部レビュー（カスタムエージェント）
-   - 各 Step の work-breakdown に指定された reviewer エージェントを起動
-   - PR ベースの Step では PR 番号を渡す（reviewer は GitHub PR にコメント投稿）
-   - PR を使わない Step では reviewer は review-findings/ にファイル作成
+2. 内部レビュー（reviewer エージェント）
+   - 結果は指揮役に返すのみ（review-findings にファイルを作成しない）
    - 品質ゲート判定（下記基準）
-   - blocker があれば修正 → 再レビュー（LGTM まで繰り返す）
+   - FIX → 修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
    ↓
-3. codex レビュー（/codex-review）
-   - コミット前に実行（codex はファイルを直接読める）
-   - PR ベースの Step では PR にコメント投稿
-   - PR を使わない Step では review-findings/open/ に起票
+3. ユーザーにコミットを提案 → コミット
    ↓
-4. 指摘対応
-   - 修正 → 再レビュー（LGTM まで繰り返す）
-   - 対応完了した指摘は pending-review に移動し、ユーザー確認後に resolved へ移動
-   - 対応不要と判断した指摘は理由を記載して pending-review に移動
+4. codex レビュー（/codex-review）
+   - codex が review-findings/open/ に指摘を起票する
+   ↓
+5. codex 指摘対応
+   - 修正した指摘 → pending-review/ に移動 → 修正コミット → codex に再レビュー依頼
+   - 対応不要の指摘 → 理由をファイルに記載 → pending-review/ に移動 → codex に判断を委ねる
+   - codex が解消を確認 → resolved/ に移動
    - issue 化が必要なものは /issue で起票し、元の review-findings を削除（二重管理防止）
-   ↓
-5. ユーザーにコミットを提案
+   - FIX 判定後は必ず codex で再レビュー（指揮役の差分確認で PASS にしない）
 ```
 
 ## 品質ゲート判定基準
