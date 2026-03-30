@@ -96,11 +96,11 @@ Step 5 は screens.md の画面一覧をもとに、画面単位の詳細仕様�
 
 ```
 Lead
- 1. basic-designer を起動: screens.md + ui_flow.md を作成
+ 1. designer を起動: screens.md + ui_flow.md を作成
     入力: usecases.md, requirements.md, policies.md, architecture.md
     出力: 40_basic_design/screens.md, 40_basic_design/ui_flow.md
     粒度: 画面一覧レベルの俯瞰。入力項目・バリデーション等の詳細は Step 5
- 2. design-unit-reviewer を起動: 成果物レビュー
+ 2. reviewer を起動: 成果物レビュー
     チェック: 上流成果物との整合性、全 UC-ID の画面カバー率、ロール別遷移パスの網羅性
  3. 品質ゲート判定（ai-dev-framework/guide/workflow.md 基準）
  4. ユーザーにコミット確認を依頼
