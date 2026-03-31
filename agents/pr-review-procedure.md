@@ -1,0 +1,80 @@
+# PR レビュー手順
+
+## Step 1: 対象 PR と上流資料の確認
+
+### 1.1 対象 PR
+
+対象 PR の番号・ブランチ名・変更ファイルを `gh pr view <PR番号>` および `gh pr diff <PR番号>` で確認する。
+
+### 1.2 上流資料の確認（必須）
+
+対象コードが依拠する上流成果物を読み込む。読み込む対象は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）の「上流成果物（入力）」セクションを参照すること。
+
+実装系 Step では、少なくとも以下を確認する。
+
+- 直近の設計成果物（API、DB、認可、セキュリティ、監視、画面仕様など）
+- テスト方針・テストケース
+- 対象 Step の work-breakdown に列挙された固定事項・共通契約
+- その Step に関連する open issue
+
+---
+
+## Step 2: レビュー観点
+
+### 共通観点（全ステップ必須）
+
+- [ ] ステップの**完了条件**をすべて満たしているか
+- [ ] 用語が `dev-journal/deliverables/docs/01_glossary.md` に準拠しているか
+- [ ] MVP スコープ（`dev-journal/deliverables/docs/02_scope.md`）の範囲内か
+- [ ] **上流資料との整合性**（上流で定義された要件・ルール・制約が正しく反映されているか）
+- [ ] 実装**内部**の整合性（同一 PR の変更間で矛盾・重複がないか）
+- [ ] 意思決定事項に未決のものが残っていないか
+- [ ] 既存の issue と矛盾する変更になっていないか
+
+### ステップ別観点
+
+該当 Step の work-breakdown ファイルにある「レビュー観点」セクションを参照すること。
+
+### 判定基準
+
+- `APPROVE`: 下流が問題なく進められる
+- `REQUEST CHANGES`: 修正すれば解消できる問題がある（blocker 相当）
+- `COMMENT`: 改善余地はあるが、マージを止めるほどではない（warning 相当）
+
+---
+
+## Step 3: 指摘の投稿
+
+指摘は `gh pr review` で PR に直接コメントとして投稿する（`review-findings/open/` には書かない）。
+
+### コメントの投稿（個別指摘）
+
+```bash
+gh pr review <PR番号> --comment --body "..."
+```
+
+各指摘には以下を明記すること。
+
+- 何が問題か
+- どの上流定義・完了条件・レビュー観点に反しているか
+- 修正方針（具体的であるほど良い）
+
+### 最終判定の投稿
+
+指摘がない場合（APPROVE）:
+
+```bash
+gh pr review <PR番号> --approve --body "..."
+```
+
+修正が必要な場合（REQUEST CHANGES）:
+
+```bash
+gh pr review <PR番号> --request-changes --body "..."
+```
+
+指摘はあるがマージを止めない場合（COMMENT）:
+
+```bash
+gh pr review <PR番号> --comment --body "..."
+```
