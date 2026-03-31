@@ -90,16 +90,22 @@
    ↓
 2. PR 作成
    ↓
-3. 内部レビュー（reviewer エージェント — PR 番号を指定）
+3. CI 監視（指揮役）
+   - `gh run watch <run-id> --exit-status` をバックグラウンドで実行
+   - PASS → 次へ
+   - FAILURE → 失敗ログを確認し、実装担当に修正を指示（同じブランチに push）
+   - 修正後の再 CI も同様に監視（最大 2 回。超えたらユーザーに報告）
+   ↓
+4. 内部レビュー（reviewer エージェント — PR 番号を指定）
    - reviewer が gh pr review で指摘を投稿
    - 品質ゲート判定（下記基準）
    - FIX → 修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
    ↓
-4. codex レビュー（/codex-review — PR 番号を指定）
+5. codex レビュー（/codex-review — PR 番号を指定）
    - codex が gh pr review で指摘を投稿
    - FIX → 修正 → 同じ codex で再レビュー（PASS まで繰り返す）
    ↓
-5. スカッシュマージ
+6. スカッシュマージ
    - チケットが残っていれば手順 1 に戻る
 ```
 
