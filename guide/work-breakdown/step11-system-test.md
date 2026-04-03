@@ -27,6 +27,7 @@
 | 全機能の実装コード | バックエンド / フロントエンドディレクトリ | 横断テスト・横断レビューの対象 |
 | 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` | UAT の確認基準 |
 | 運用設計 | `deliverables/docs/70_operations/` | デプロイ環境構築の手順・環境変数の参照 |
+| ADR: インフラ選定 | `deliverables/docs/30_arch/adr/0004-infra.md` | 環境構成・構成差分・ポートフォリオ対応方針 |
 | デプロイワークフロー | `.github/workflows/deploy.yml` | デプロイパイプラインの有効化 |
 
 ## 成果物（出力）
@@ -119,7 +120,7 @@ Step 10 全完了（10-A〜10-G）
 
 | 成果物カテゴリ | 配置先 | 作成タスク |
 |----------------|--------|-----------|
-| デプロイ済み環境 | AWS（ECS / RDS / S3） | 11-A |
+| デプロイ済み環境 | AWS（ADR-0004 のインフラ構成に準拠） | 11-A |
 | 横断テストコード | バックエンド / フロントエンドディレクトリ内各所 | 11-B |
 | レビューレポート | 進捗管理ディレクトリ内 | 11-C |
 
@@ -129,11 +130,11 @@ Step 10 全完了（10-A〜10-G）
 
 ### 11-A: デプロイ環境構築
 
-- **入力**: 運用設計（release.md, env_config.md）、deploy.yml、architecture.md
+- **入力**: 運用設計（release.md, env_config.md）、deploy.yml、architecture.md、ADR-0004（環境構成・ポートフォリオ対応方針）
 - **出力**: デプロイ済み環境
 - **作業内容**:
-  - AWS リソース構築（ECS Fargate / RDS / S3）
-  - deploy.yml のデプロイステップ有効化（Docker ビルド・ECR プッシュ・ECS デプロイ）
+  - AWS リソース構築（ADR-0004 のポートフォリオ対応方針に基づき、EC2 t3.micro / RDS / S3）
+  - deploy.yml のデプロイステップ有効化（Docker ビルド → ECR プッシュ → デプロイ）
   - E2E・スモークテストステップの有効化
   - ヘルスチェック疎通確認
 - **完了条件**:

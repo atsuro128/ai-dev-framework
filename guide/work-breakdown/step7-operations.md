@@ -18,7 +18,8 @@ Step 3（アーキテクチャ設計）と Step 5（詳細設計）に分散し�
 
 | 成果物 | パス | 用途 |
 |--------|------|------|
-| アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` | デプロイ概要、環境構成、バックアップ方針 |
+| アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` | デプロイ概要、バックアップ方針 |
+| ADR: インフラ選定 | `deliverables/docs/30_arch/adr/0004-infra.md` | 環境構成・構成差分・ポートフォリオ対応方針 |
 | 監視・ログ設計 | `deliverables/docs/50_detail_design/monitoring.md` | 監視対象、アラーム閾値、ログ構造 |
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | シークレット管理、鍵ローテーション |
 
