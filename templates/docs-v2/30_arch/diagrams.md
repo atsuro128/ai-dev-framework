@@ -9,3 +9,9 @@
 | 扱わない内容 | 図だけでは伝わらない長文仕様。図の正本は本書のみ。architecture.md には図を再掲しない |
 | 主な参照元 | `./architecture.md`, `./adr/*.md` |
 | 主な参照先 | `../40_basic_design/*`, `../50_detail_design/*`, `../70_operations/release.md` |
+
+## 必須セクション
+
+1. システム構成図
+2. リクエスト処理フロー
+3. デプロイ/配信概要図
