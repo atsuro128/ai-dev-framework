@@ -92,20 +92,6 @@ Step 5 は screens.md の画面一覧をもとに、画面単位の詳細仕様�
   - 画面遷移の全体像（Step 5 が各画面の「前後の遷移」を記述する根拠）
   - 認証・ロール制御の概要（Step 5 が各画面のアクセス制御を記述する根拠）
 
-## プロセス
-
-```
-Lead
- 1. designer を起動: screens.md + ui_flow.md を作成
-    入力: usecases.md, requirements.md, policies.md, architecture.md
-    出力: 40_basic_design/screens.md, 40_basic_design/ui_flow.md
-    粒度: 画面一覧レベルの俯瞰。入力項目・バリデーション等の詳細は Step 5
- 2. reviewer を起動: 成果物レビュー
-    チェック: 上流成果物との整合性、全 UC-ID の画面カバー率、ロール別遷移パスの網羅性
- 3. 品質ゲート判定（ai-dev-framework/guide/workflow.md 基準）
- 4. ユーザーにコミット確認を依頼
-```
-
 ## 完了条件
 
 - 主要画面（申請、承認キュー、管理画面）が揃っている

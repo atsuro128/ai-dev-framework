@@ -181,8 +181,6 @@ Step 4 で確定した画面一覧と画面遷移を元に、実装者・テス�
   - 全画面共通の UI ガイドライン（ui-guidelines.md に委譲）
   - 画面間の遷移定義（ui_flow.md に委譲）
   - API の詳細定義（openapi.yaml に委譲）
-- 使用テンプレート:
-  - `ai-dev-framework/templates/docs-v2/50_detail_design/screens/screen-detail-template.md`
 
 ## 正本テーブル
 

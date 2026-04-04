@@ -89,8 +89,6 @@ Step 1〜5 の成果物から、テスト戦略・テストケース・トレー
   - テスト実装コード（Step 9 の実装者が担当）
   - テナント分離テスト（cross-cutting.md に集約。各機能別ファイルには書かない）
   - RBAC マトリクス全体の整合性検証（cross-cutting.md に集約）
-- 使用テンプレート:
-  - `ai-dev-framework/templates/docs-v2/60_test/test_cases/test-cases-template.md`
 
 ### traceability.md
 
