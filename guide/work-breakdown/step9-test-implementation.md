@@ -36,6 +36,7 @@ Step 6 で設計したテストケース（test_cases/*.md）を実際のテス�
 | 添付ファイル設計 | `deliverables/docs/50_detail_design/files.md` | ファイル操作テストの根拠 |
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | セキュリティ関連テストの根拠 |
 | Step 8 のスケルトン | バックエンド・フロントエンドのプロジェクトルート | コンパイルが通るスケルトン・テスト基盤の利用 |
+| UI コンポーネント設計 | `deliverables/docs/55_ui_component/` | FE テストのコンポーネント単位・Props 単位の実装根拠 |
 
 ## 成果物（出力）
 
@@ -53,13 +54,13 @@ Step 6（テスト設計）のテストケースファイルから、以下の�
 
 | # | カテゴリ | 導出元 | 何を作るか |
 |---|---------|--------|-----------|
-| 1 | 認証テスト | test_cases/auth.md, openapi.yaml §認証, security.md | 認証エンドポイントのテストコード、共通フィクスチャ・ヘルパーの初版 |
-| 2 | レポートテスト | test_cases/reports.md, openapi.yaml §レポート, state_machine.md, authz.md | レポート CRUD・状態遷移・テナント分離・RBAC のテストコード |
-| 3 | ダッシュボードテスト | test_cases/dashboard.md, openapi.yaml §ダッシュボード | 集計値・ロール別表示・テナント分離のテストコード |
-| 4 | テナント管理テスト | test_cases/tenant.md, openapi.yaml §テナント, authz.md | メンバー一覧・管理者専用アクセス・テナント分離のテストコード |
-| 5 | 明細テスト | test_cases/items.md, openapi.yaml §明細, db_schema.md | 明細 CRUD・バリデーション・関連エンティティ連動のテストコード |
-| 6 | ワークフローテスト | test_cases/workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md | 承認フロー全パターン・RBAC・自己承認禁止のテストコード |
-| 7 | 添付ファイルテスト | test_cases/attachments.md, openapi.yaml §添付, files.md, authz.md | MIME/サイズ制限・署名付き URL・認可・テナント分離のテストコード |
+| 1 | 認証テスト | test_cases/auth.md, openapi.yaml §認証, security.md, 55_ui_component/screens/auth-*.md | 認証エンドポイントのテストコード、共通フィクスチャ・ヘルパーの初版、FE コンポーネント単体テストコード |
+| 2 | レポートテスト | test_cases/reports.md, openapi.yaml §レポート, state_machine.md, authz.md, 55_ui_component/screens/report-*.md | レポート CRUD・状態遷移・テナント分離・RBAC のテストコード、FE コンポーネント単体テストコード |
+| 3 | ダッシュボードテスト | test_cases/dashboard.md, openapi.yaml §ダッシュボード, 55_ui_component/screens/dashboard.md | 集計値・ロール別表示・テナント分離のテストコード、FE コンポーネント単体テストコード |
+| 4 | テナント管理テスト | test_cases/tenant.md, openapi.yaml §テナント, authz.md, 55_ui_component/screens/admin-*.md | メンバー一覧・管理者専用アクセス・テナント分離のテストコード、FE コンポーネント単体テストコード |
+| 5 | 明細テスト | test_cases/items.md, openapi.yaml §明細, db_schema.md, 55_ui_component/screens/report-detail.md | 明細 CRUD・バリデーション・関連エンティティ連動のテストコード、FE コンポーネント単体テストコード |
+| 6 | ワークフローテスト | test_cases/workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md, 55_ui_component/screens/workflow-*.md | 承認フロー全パターン・RBAC・自己承認禁止のテストコード、FE コンポーネント単体テストコード |
+| 7 | 添付ファイルテスト | test_cases/attachments.md, openapi.yaml §添付, files.md, authz.md, 55_ui_component/screens/report-detail.md | MIME/サイズ制限・署名付き URL・認可・テナント分離のテストコード、FE コンポーネント単体テストコード |
 
 ### 導出手順
 
@@ -123,6 +124,8 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 - test_cases/*.md の全テストケースがコードとして実装されているか
 - テストケース ID とテストコードの対応が追跡可能か
+- FE テストコードが、対応するテストケースの「対象コンポーネント」欄に記載されたコンポーネント・Props / Hook を根拠として実装されているか
+- FE コンポーネント単体テストが、`55_ui_component/screens/*.md` のコンポーネント単位・Props 単位で導出されているか
 - テストデータ・フィクスチャが適切に定義されているか
 - テストの独立性が確保されているか（テスト間の順序依存がないか）
 - 共通フィクスチャ・ヘルパーの責務が集中管理され、担当ごとの重複実装が発生していないか
@@ -149,13 +152,13 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 | ID | タスク | 入力 | 出力 | 依存 | 並列可 | 状態 |
 |----|--------|------|------|------|--------|------|
-| 9-A | 認証テスト（共通フィクスチャ・ヘルパー初版含む） | auth.md, openapi.yaml §認証, security.md | 認証テストコード、共通フィクスチャ・ヘルパー | Step 8 完了 | — | 未着手 |
-| 9-B | レポートテスト | reports.md, openapi.yaml §レポート, state_machine.md, authz.md | レポートテストコード | 9-A | 9-C, 9-D と | 未着手 |
-| 9-C | ダッシュボードテスト | dashboard.md, openapi.yaml §ダッシュボード | ダッシュボードテストコード | 9-A | 9-B, 9-D と | 未着手 |
-| 9-D | テナント管理テスト | tenant.md, openapi.yaml §テナント, authz.md | テナント管理テストコード | 9-A | 9-B, 9-C と | 未着手 |
-| 9-E | 明細テスト | items.md, openapi.yaml §明細, db_schema.md | 明細テストコード | 9-B | 9-F と | 未着手 |
-| 9-F | ワークフローテスト | workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md | ワークフローテストコード | 9-B | 9-E と | 未着手 |
-| 9-G | 添付ファイルテスト | attachments.md, openapi.yaml §添付, files.md, authz.md | 添付ファイルテストコード | 9-E | — | 未着手 |
+| 9-A | 認証テスト（共通フィクスチャ・ヘルパー初版含む） | auth.md, openapi.yaml §認証, security.md, 55_ui_component/screens/auth-*.md | 認証テストコード、共通フィクスチャ・ヘルパー | Step 8 完了 | — | 未着手 |
+| 9-B | レポートテスト | reports.md, openapi.yaml §レポート, state_machine.md, authz.md, 55_ui_component/screens/report-*.md | レポートテストコード | 9-A | 9-C, 9-D と | 未着手 |
+| 9-C | ダッシュボードテスト | dashboard.md, openapi.yaml §ダッシュボード, 55_ui_component/screens/dashboard.md | ダッシュボードテストコード | 9-A | 9-B, 9-D と | 未着手 |
+| 9-D | テナント管理テスト | tenant.md, openapi.yaml §テナント, authz.md, 55_ui_component/screens/admin-*.md | テナント管理テストコード | 9-A | 9-B, 9-C と | 未着手 |
+| 9-E | 明細テスト | items.md, openapi.yaml §明細, db_schema.md, 55_ui_component/screens/report-detail.md | 明細テストコード | 9-B | 9-F と | 未着手 |
+| 9-F | ワークフローテスト | workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md, 55_ui_component/screens/workflow-*.md | ワークフローテストコード | 9-B | 9-E と | 未着手 |
+| 9-G | 添付ファイルテスト | attachments.md, openapi.yaml §添付, files.md, authz.md, 55_ui_component/screens/report-detail.md | 添付ファイルテストコード | 9-E | — | 未着手 |
 
 ### 依存グラフ
 
@@ -177,7 +180,7 @@ Step 8 完了
 ### 9-A: 認証テスト
 
 - **テストケース**: test_cases/auth.md
-- **入力**: auth.md, openapi.yaml §認証, security.md
+- **入力**: auth.md, openapi.yaml §認証, security.md, 55_ui_component/screens/auth-*.md
 - **出力**: 認証テストコード（バックエンド・フロントエンド）、共通フィクスチャ・ヘルパー初版
 - **作業内容**:
   - 単体テスト: パスワードハッシュ/検証、トークン生成/検証
@@ -191,7 +194,7 @@ Step 8 完了
 ### 9-B: レポートテスト
 
 - **テストケース**: test_cases/reports.md
-- **入力**: reports.md, openapi.yaml §レポート, state_machine.md, authz.md
+- **入力**: reports.md, openapi.yaml §レポート, state_machine.md, authz.md, 55_ui_component/screens/report-*.md
 - **出力**: レポートテストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - レポート CRUD テスト、状態遷移テスト（全パターン）、テナント分離テスト、RBAC テスト
@@ -201,7 +204,7 @@ Step 8 完了
 ### 9-C: ダッシュボードテスト
 
 - **テストケース**: test_cases/dashboard.md
-- **入力**: dashboard.md, openapi.yaml §ダッシュボード
+- **入力**: dashboard.md, openapi.yaml §ダッシュボード, 55_ui_component/screens/dashboard.md
 - **出力**: ダッシュボードテストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - 集計値テスト、ロール別表示テスト、テナント分離テスト
@@ -211,7 +214,7 @@ Step 8 完了
 ### 9-D: テナント管理テスト
 
 - **テストケース**: test_cases/tenant.md
-- **入力**: tenant.md, openapi.yaml §テナント, authz.md
+- **入力**: tenant.md, openapi.yaml §テナント, authz.md, 55_ui_component/screens/admin-*.md
 - **出力**: テナント管理テストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - メンバー一覧テスト、管理者専用アクセステスト、テナント分離テスト
@@ -221,7 +224,7 @@ Step 8 完了
 ### 9-E: 明細テスト
 
 - **テストケース**: test_cases/items.md
-- **入力**: items.md, openapi.yaml §明細, db_schema.md
+- **入力**: items.md, openapi.yaml §明細, db_schema.md, 55_ui_component/screens/report-detail.md
 - **出力**: 明細テストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - 明細 CRUD テスト、カテゴリ選択テスト、金額バリデーションテスト、関連エンティティ連動削除テスト
@@ -231,7 +234,7 @@ Step 8 完了
 ### 9-F: ワークフローテスト
 
 - **テストケース**: test_cases/workflow.md
-- **入力**: workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md
+- **入力**: workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md, 55_ui_component/screens/workflow-*.md
 - **出力**: ワークフローテストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - 承認/却下/差戻し/支払完了テスト、自己承認禁止テスト、RBAC テスト
@@ -241,7 +244,7 @@ Step 8 完了
 ### 9-G: 添付ファイルテスト
 
 - **テストケース**: test_cases/attachments.md
-- **入力**: attachments.md, openapi.yaml §添付, files.md, authz.md
+- **入力**: attachments.md, openapi.yaml §添付, files.md, authz.md, 55_ui_component/screens/report-detail.md
 - **出力**: 添付ファイルテストコード（バックエンド・フロントエンド）
 - **作業内容**:
   - MIME/サイズ制限テスト、署名付き URL テスト、認可テスト、テナント分離テスト

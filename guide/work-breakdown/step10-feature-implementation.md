@@ -38,6 +38,7 @@ Step 9 で実装した失敗するテストを全て通す。テストケース�
 | テストケース（ダッシュボード） | `deliverables/docs/60_test/test_cases/dashboard.md` | 10-C の実装完了判定基準 |
 | テストケース（テナント管理） | `deliverables/docs/60_test/test_cases/tenant.md` | 10-D の実装完了判定基準 |
 | Step 9 のテストコード | バックエンド / フロントエンドディレクトリ | 各機能実装の完了判定（テスト通過） |
+| UI コンポーネント設計 | `deliverables/docs/55_ui_component/` | FE 実装のコンポーネント分割・Props 型・データフローの設計図 |
 
 ## 成果物（出力）
 
@@ -137,6 +138,9 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 - 画面仕様（`screens/*.md`）どおりの UI が実装されているか
 - API クライアント、認証トークン管理、共通エラーハンドリングの利用方式が Step 8（基盤構築）の基盤と一致しているか
 - 権限不足・入力エラー・状態遷移エラーなどの表示が仕様どおりユーザーに伝わるか
+- コンポーネント分割が `55_ui_component/screens/*.md` のコンポーネントツリーに従っているか
+- Props 型定義が `55_ui_component/screens/*.md` の Props 型定義と一致しているか
+- カスタム Hook の利用方式が `55_ui_component/state-management.md` の設計に従っているか
 
 #### 6. 統合確認
 - バックエンド / フロントエンドを通した主要フローが成立しているか

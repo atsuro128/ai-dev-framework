@@ -106,3 +106,22 @@ interface {ComponentName}Props {
 | 50_detail_design セクション | 対応コンポーネント | 備考 |
 |---------------------------|------------------|------|
 | §{N} {セクション名} | `{ComponentName}` | {補足} |
+
+---
+
+## 9. テスト追跡用 設計識別子
+
+テストケース（`60_test/test_cases/*.md`）からこの設計文書を一意に参照するための識別子規約。
+
+**コンポーネント参照形式**: `55_ui_component/screens/{screen-name}.md §{ComponentName}`
+
+例: `55_ui_component/screens/report-list.md §ReportListItem`
+
+**Hook 参照形式**: `55_ui_component/state-management.md §{useHookName}`
+
+例: `55_ui_component/state-management.md §useReportList`
+
+| 識別子 | 種別 | テスト対象の概要 |
+|--------|------|----------------|
+| `55_ui_component/screens/{screen-name}.md §{ComponentName}` | コンポーネント単体テスト | Props 型定義に基づく入力・描画の検証 |
+| `55_ui_component/state-management.md §{useHookName}` | Hook 単体テスト | API 呼び出し・状態更新の検証 |

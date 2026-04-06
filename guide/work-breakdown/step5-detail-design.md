@@ -341,6 +341,11 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 ## 次 Step への受け渡し契約
 
+- Step 5.5（UI コンポーネント設計）へ渡すもの:
+  - screens/*.md（コンポーネントツリー設計の入力となる画面詳細仕様）
+  - ui-guidelines.md（コンポーネント使用方針・MUI テーマの正本）
+  - openapi.yaml（Props 型の根拠となるレスポンス型定義）
+  - authz.md（ロール別表示制御の根拠）
 - Step 6（テスト設計）へ渡すもの:
   - 要件 ID・UC-ID が記載された全成果物（openapi.yaml, db_schema.md, screens/*.md 等）
   - 認可条件・エラーコード定義（テストケース設計の入力）

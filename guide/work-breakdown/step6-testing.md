@@ -35,6 +35,7 @@ Step 1〜5 の成果物から、テスト戦略・テストケース・トレー
 | ファイル設計 | `deliverables/docs/50_detail_design/files.md` | S3・MIME・サイズ制限 |
 | 画面一覧 | `deliverables/docs/40_basic_design/screens.md` | 画面責務・UC 対応 |
 | 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` | 入力・バリデーション・例外 UI |
+| UI コンポーネント設計 | `deliverables/docs/55_ui_component/` | FE テストケースのコンポーネント単位・Props 単位の導出根拠 |
 
 ## 成果物（出力）
 
@@ -85,10 +86,20 @@ Step 1〜5 の成果物から、テスト戦略・テストケース・トレー
   - テスト関数名候補
   - 入力（前提条件含む）
   - 期待結果
+  - FE テストケースの場合: 対象コンポーネント（`55_ui_component/screens/*.md` のコンポーネント名）および対象 Props / Hook（Props 型または Hook 名の参照）を追加で記載する
 - 含めない内容:
   - テスト実装コード（Step 9 の実装者が担当）
   - テナント分離テスト（cross-cutting.md に集約。各機能別ファイルには書かない）
   - RBAC マトリクス全体の整合性検証（cross-cutting.md に集約）
+
+### FE テストケースの導出ルール
+
+Step 5.5 成果物（`55_ui_component/`）を入力として、以下のルールで FE テストケースを導出する。
+
+- コンポーネント単位の導出: `55_ui_component/screens/*.md` のコンポーネントツリーに定義された各コンポーネントを単体テスト対象として列挙する
+- Props 単位の導出: 各コンポーネントの Props 型定義（TypeScript interface）から、正常系・異常系・境界値のテストケースを導出する
+- Hook 単位の導出: `55_ui_component/state-management.md` に定義されたカスタム Hook を単体テスト対象として列挙する
+- 対応設計ID の記法: FE テストケースの「対応設計ID」欄には `55_ui_component/screens/{screen-name}.md §{ComponentName}` の形式で記載する
 
 ### traceability.md
 
@@ -172,6 +183,8 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 - テスト対象が Step 5 の全成果物（openapi.yaml, db_schema.md, authz.md, security.md, files.md, screens/*.md）を網羅しているか
 - テストケースの期待値が `state_machine.md` の遷移ルール・`policies.md` の権限マトリクスと一致しているか
 - 非機能要件（レスポンスタイム、レート制限）に対応するテスト方針が含まれているか
+- FE テストケースが Step 5.5 の成果物（`55_ui_component/screens/*.md` のコンポーネントツリー・Props 型定義）を入力として導出されているか
+- FE テストケースの「対応設計ID」欄に `55_ui_component/screens/{screen-name}.md §{ComponentName}` 形式の参照が記載されているか
 
 ### 2. 重要領域の網羅性
 
@@ -242,7 +255,7 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 | ID | タスク | 種別 | 依存 | 状態 |
 |----|--------|------|------|------|
-| 6-A | テスト戦略策定 | 基盤 | Step 5 完了 | 未着手 |
+| 6-A | テスト戦略策定 | 基盤 | Step 5 完了、Step 5.5 完了 | 未着手 |
 | 6-B-1 | 認証テストケース定義 | 機能 | 6-A | 未着手 |
 | 6-B-2 | レポートテストケース定義 | 機能 | 6-A | 未着手 |
 | 6-B-3 | 明細テストケース定義 | 機能 | 6-A | 未着手 |
@@ -257,6 +270,7 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 ```
 Step 5 完了
+Step 5.5 完了
   └→ 6-A (テスト戦略)
        ├→ 6-B-1 (認証TC)          ─┐
        ├→ 6-B-2 (レポートTC)      ─┤
@@ -273,7 +287,7 @@ Step 5 完了
 
 ### 6-A: テスト戦略策定
 
-- **入力**: 上流成果物全体（特に authz.md, db_schema.md, openapi.yaml, state_machine.md）
+- **入力**: 上流成果物全体（特に authz.md, db_schema.md, openapi.yaml, state_machine.md、55_ui_component/）
 - **出力**: `deliverables/docs/60_test/test_strategy.md`
 - **作業内容**:
   - テストレベルと対象ツールの定義
