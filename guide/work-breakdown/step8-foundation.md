@@ -41,7 +41,7 @@
 | テスト基盤 | バックエンド testutil/ |
 | CI 設定 | .github/workflows/ |
 | 開発者ツール設定 | .claude/hooks/ |
-| 共通 UI コンポーネント | フロントエンド components/ | 8-11 |
+| 共通 UI コンポーネント | フロントエンド components/ |
 
 ## タスクカテゴリと導出ルール
 
