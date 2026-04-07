@@ -28,6 +28,7 @@
 | 認可設計 | `deliverables/docs/50_detail_design/authz.md` | ミドルウェア・ルートグループ定義 |
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | セキュリティヘッダー、認証フロー |
 | 監視・ログ設計 | `deliverables/docs/50_detail_design/monitoring.md` | 構造化ログの必須フィールド定義 |
+| UI コンポーネント設計 | `deliverables/docs/55_ui_component/common-components.md` | 共通 UI コンポーネントの Props 定義・配置パス |
 
 ## 成果物（出力）
 
@@ -40,6 +41,7 @@
 | テスト基盤 | バックエンド testutil/ |
 | CI 設定 | .github/workflows/ |
 | 開発者ツール設定 | .claude/hooks/ |
+| 共通 UI コンポーネント | フロントエンド components/ | 8-11 |
 
 ## タスクカテゴリと導出ルール
 
@@ -54,6 +56,7 @@ Step 3（アーキテクチャ設計）の決定事項から、以下のカテ�
 | 4 | フロントエンド初期化 | architecture.md §フロントエンド構成 | プロジェクト構造、ビルド設定 |
 | 5 | 共通ミドルウェア・認証認可 | architecture.md §ミドルウェアチェーン, authz.md, security.md | ミドルウェアチェーンの各要素、ヘルスチェック、API エラーレスポンス形式 |
 | 6 | FE-BE 連携 | architecture.md §SPA 配信方式 | 開発時プロキシ設定、API クライアント基盤、認証トークン管理 |
+| 6.5 | 共通 UI コンポーネント実装 | common-components.md | レイアウト・UI 共通コンポーネントの実装（Props 定義に従った MUI ラッパー、業務共通コンポーネント） |
 | 7 | コード生成・スケルトン | openapi.yaml, domain_model.md, db_schema.md | API 定義からのハンドラ/型生成、ドメインモデル定義、クエリコード生成、空実装 |
 | 8 | テスト基盤 | test_strategy.md, architecture.md | テスト用 DB セットアップ/クリーンアップ、フィクスチャファクトリ、テストヘルパー |
 | 9 | CI/CD パイプライン | architecture.md §デプロイ | CI パイプライン（lint → test → build）、ブランチ保護 |
@@ -117,6 +120,7 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
 - 開発者ツールにより、コード変更時の自動 format と軽量 lint が実行される
 - 全エンドポイントのスケルトン（空実装）が存在し、コンパイルが通る
 - テストコード実装（Step 9）が即座に開始できる状態になっている
+- 共通 UI コンポーネントが common-components.md の定義に従って実装され、フロントエンドのビルドが通る（Step 5.5 完了済みの場合のみ）
 
 ## 品質ゲート
 
@@ -192,6 +196,13 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
   - 共通テストヘルパー・フィクスチャの配置先
   - フロントエンド API クライアントの責務（認証トークン管理、共通エラーハンドリング、リトライ有無）
 
+#### 5.5. 共通 UI コンポーネント（8-11）
+- common-components.md に定義された全コンポーネントの実装が存在するか
+- 各コンポーネントの Props 型が common-components.md の TypeScript interface と一致しているか
+- レイアウトコンポーネントがレスポンシブ対応しているか（AppSidebar: md 以上で permanent, md 未満で temporary）
+- AppToast の AuthLayout 配下除外ルールが守られているか
+- フロントエンドのビルドが通るか
+
 ## 次 Step への受け渡し契約
 
 - Step 9（テストコード実装）へ渡すもの:
@@ -221,16 +232,17 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
 | 8-8 | CI/CD パイプライン（lint → test → build、ブランチ保護） | architecture.md §デプロイ | CI 設定ファイル | 8-2, 8-3 | 8-9 と | 未着手 |
 | 8-9 | 開発者ツール（コード変更時の自動 format、軽量 lint） | プロジェクト方針 | 開発者ツール設定 | 8-2, 8-3 | 8-8 と | 未着手 |
 | 8-10 | 整理（不要ディレクトリ削除、.gitignore、環境変数テンプレート） | なし | クリーンアップされたリポジトリ | なし | 8-2, 8-3 と | 未着手 |
+| 8-11 | 共通 UI コンポーネント実装（レイアウト・UI 共通・業務共通コンポーネント） | common-components.md | 共通 UI コンポーネント実装コード | 8-3, 8-5 | 8-6 と | 未着手 |
 
 ### 依存グラフ
 
 ```
 8-1 (開発環境+DB)
- ├→ 8-2 (バックエンド初期化) ──→ 8-4 (共通ミドルウェア) ──→ 8-5 (FE-BE連携)
+ ├→ 8-2 (バックエンド初期化) ──→ 8-4 (共通ミドルウェア) ──→ 8-5 (FE-BE連携) ──→ 8-11 (共通UIコンポーネント)
  │                                                      └→ 8-6 (スケルトン) → 8-7 (テスト基盤)
  │                            └→ 8-8 (CI/CD)
  │                            └→ 8-9 (開発者ツール)
- └→ 8-3 (フロントエンド初期化) ─→ 8-5, 8-8, 8-9 にも合流
+ └→ 8-3 (フロントエンド初期化) ─→ 8-5, 8-8, 8-9, 8-11 にも合流
 
 8-10 (整理) → 依存なし、いつでも可
 
@@ -377,3 +389,16 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
   - .gitignore にシークレットファイル、依存パッケージ、バイナリ等を追加
   - 環境変数テンプレートファイルに必要な変数を列挙
 - **完了条件**: 不要ディレクトリが削除され、.gitignore と環境変数テンプレートが整備されている
+
+### 8-11: 共通 UI コンポーネント実装
+
+- **入力**: common-components.md（共通コンポーネントの Props 定義・配置パス・使用箇所マトリクス）
+- **出力**: common-components.md に定義された全共通コンポーネントの実装コード
+- **作業内容**:
+  - レイアウトコンポーネント（AppLayout, AuthLayout, AppHeader, AppSidebar）
+  - UI ガイドラインのカスタムコンポーネント（AppDataGrid, AppTextField, AppSelect, AppDatePicker）
+  - 業務共通コンポーネント（ConfirmDialog, AppToast, AppPagination, StatusChip, EmptyState, PageSkeleton, AppBreadcrumbs, PageTitle, FormAlert, SubmitButton, SelfLabel, FilterResetButton, AuthNavLinks）
+  - レポート関連共通コンポーネント（ReportForm, ReportPeriodField, ReportFormActions）
+- **判断ポイント**:
+  - Step 5.5 が Step 8 より前に完了していない場合、このタスクはスキップし Step 10 の各機能タスクで個別に実装する
+- **完了条件**: common-components.md に定義された全コンポーネントの実装が存在し、フロントエンドのビルドが通る
