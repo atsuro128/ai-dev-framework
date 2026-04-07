@@ -11,6 +11,7 @@
 
 #### 実行時
 - サブエージェントは `run_in_background: true` で起動する
+- `expense-saas/` を編集するエージェントは `isolation: "worktree"` を付けて起動し、ブランチ名をプロンプトに含める
 - issue 対応着手前に `/issue 対応` を実行する（issue ファイルを直接読んで着手しない）
 - FIX 判定後は同じレビュー主体（reviewer エージェント / codex）で再レビューを実施する（指揮役の差分確認で PASS に変更しない）
 - コミット前にユーザーに提案し、承認を得てから `/commit` で実行する
