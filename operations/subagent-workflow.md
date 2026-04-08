@@ -108,7 +108,7 @@ reviewer エージェントのレポートに基づき判定:
 
 ## Step 4: 基本設計ワークフロー
 
-プロセスの詳細は `work-breakdown/step4-basic-design.md` を参照。
+プロセスの詳細は `work-breakdown/step4-basic-design/main.md` を参照。
 
 ```
 Lead
@@ -124,7 +124,7 @@ architect 不要。チケット不要。
 
 ## Step 5: 詳細設計ワークフロー
 
-プロセスの詳細は `work-breakdown/step5-detail-design.md` を参照。
+プロセスの詳細は `work-breakdown/step5-detail-design/main.md` を参照。
 
 ```
 Lead
@@ -190,7 +190,7 @@ Lead
 
 ### 機能実装（機能単位で繰り返し）
 
-各機能について、`work-breakdown/step9-test-implementation.md` と `work-breakdown/step10-feature-implementation.md` の依存順に従って進める:
+各機能について、`work-breakdown/step9-test-implementation/main.md` と `work-breakdown/step10-feature-implementation/main.md` の依存順に従って進める:
 
 ```
 Lead

@@ -4,7 +4,7 @@
 
 ### 1.1 対象成果物
 
-成果物・完了条件・レビュー観点・依存関係の詳細は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）が**正本**。本手順はあくまで汎用手順であり、Step ごとの定義は work-breakdown を参照すること。
+成果物・完了条件・レビュー観点・依存関係の詳細は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*/review.md`）が**正本**。本手順はあくまで汎用手順であり、Step ごとの定義は work-breakdown を参照すること。
 
 ### 1.2 上流資料の確認（必須）
 

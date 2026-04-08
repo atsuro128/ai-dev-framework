@@ -48,7 +48,7 @@
 
 ## Step 一覧と作業分解
 
-各 Step の成果物・完了条件・品質ゲート・プロセスは `ai-dev-framework/guide/work-breakdown/` 配下の `step{N}-*.md` を参照。
+各 Step の成果物・完了条件・品質ゲート・プロセスは `ai-dev-framework/guide/work-breakdown/step{N}-*/` 配下の `main.md` と `review.md` を参照。
 
 ## 成果物作成フロー
 

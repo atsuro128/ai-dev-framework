@@ -8,7 +8,7 @@
 
 ### 1.2 上流資料の確認（必須）
 
-対象コードが依拠する上流成果物を読み込む。読み込む対象は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*.md`）の「上流成果物（入力）」セクションを参照すること。
+対象コードが依拠する上流成果物を読み込む。読み込む対象は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*/review.md`）の「上流成果物（入力）」セクションを参照すること。
 
 実装系 Step では、少なくとも以下を確認する。
 

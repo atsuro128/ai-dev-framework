@@ -103,4 +103,4 @@ Step 8 のチケット起票後、少なくとも以下を確認する。
 
 - `ai-dev-framework/guide/workflow.md` — 基本方針・意思決定権限
 - `ai-dev-framework/templates/ticket-template.md` — チケットテンプレート・命名規則
-- `ai-dev-framework/guide/work-breakdown/step*.md` — Step 別作業分解（上流成果物の正本）
+- `ai-dev-framework/guide/work-breakdown/step*/` — Step 別作業分解（`main.md` + `review.md`）
