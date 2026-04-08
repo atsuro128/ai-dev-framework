@@ -148,6 +148,7 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 | 9-E | 明細テスト | items.md, openapi.yaml §明細, db_schema.md, 55_ui_component/screens/report-detail.md | 明細テストコード | 9-B | 9-F と | 未着手 |
 | 9-F | ワークフローテスト | workflow.md, openapi.yaml §ワークフロー, authz.md, state_machine.md, 55_ui_component/screens/workflow-*.md | ワークフローテストコード | 9-B | 9-E と | 未着手 |
 | 9-G | 添付ファイルテスト | attachments.md, openapi.yaml §添付, files.md, authz.md, 55_ui_component/screens/report-detail.md | 添付ファイルテストコード | 9-E | — | 未着手 |
+| 9-X | 横断レビュー | 全タスクの成果物 | レビュー結果 | 9-A〜9-G 全完了 | — | 未着手 |
 
 ### 依存グラフ
 
@@ -161,6 +162,20 @@ Step 8 完了
 ```
 
 **最大並列数**: 認証テスト完了後に3並列、レポートテスト完了後に2並列
+
+### 9-X: 横断レビュー
+
+- **入力**: 全タスク (9-A〜9-G) の成果物
+- **出力**: レビュー結果（品質ゲート判定）
+- **担当**: reviewer（codex 横断レビュー）
+- **作業内容**:
+  - test_cases/*.md の全テストケースに対応するテストコードが存在するか
+  - テストケース ID とテストコードの対応が追跡可能か
+  - 共通フィクスチャ・ヘルパーの重複実装がないか
+  - 失敗が「未実装による期待どおりの失敗」であり、テスト破損による失敗でないか
+  - Step 10 の担当がテストコードを参照して仕様を曖昧さなく理解できるか
+- **完了条件**:
+  - 品質ゲートの PASS 条件を全て満たしている
 
 ---
 
