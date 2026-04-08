@@ -339,30 +339,6 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 
 - MVP スコープ外の機能が含まれていないか
 
-## 次 Step への受け渡し契約
-
-- Step 5.5（UI コンポーネント設計）へ渡すもの:
-  - screens/*.md（コンポーネントツリー設計の入力となる画面詳細仕様）
-  - ui-guidelines.md（コンポーネント使用方針・MUI テーマの正本）
-  - openapi.yaml（Props 型の根拠となるレスポンス型定義）
-  - authz.md（ロール別表示制御の根拠）
-- Step 6（テスト設計）へ渡すもの:
-  - 要件 ID・UC-ID が記載された全成果物（openapi.yaml, db_schema.md, screens/*.md 等）
-  - 認可条件・エラーコード定義（テストケース設計の入力）
-  - 状態遷移に対応する DB 制約・RLS ポリシー（テナント分離・状態遷移のテスト入力）
-- Step 7（運用設計）へ渡すもの:
-  - monitoring.md（監視対象・アラーム閾値・ログ構造の正本）
-  - db_schema.md（バックアップ対象テーブルの正本）
-  - architecture.md（Step 3 成果物。環境構成の基盤）
-- Step 10（機能実装）へ渡すもの:
-  - openapi.yaml（エンドポイント実装の入力）
-  - db_schema.md（DDL・RLS 実装の入力）
-  - authz.md（認可ミドルウェア実装の入力）
-  - security.md（JWT・認証基盤実装の入力）
-  - files.md（添付ファイル実装の入力）
-  - screens/*.md（フロントエンド実装の入力）
-  - ui-guidelines.md（フロントエンド共通実装の入力）
-
 ## タスク一覧
 
 | ID | タスク | 入力 | 出力 | 依存 | 並列可 | 状態 |
