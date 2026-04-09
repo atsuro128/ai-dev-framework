@@ -1,21 +1,21 @@
 # PR レビュー手順（初回・再レビュー共通）
 
-## Step 1: 対象 PR と上流資料の確認
+## Step 1: 対象 PR とチケットの確認
 
 ### 1.1 対象 PR
 
 対象 PR の番号・ブランチ名・変更ファイルを `gh pr view <PR番号>` および `gh pr diff <PR番号>` で確認する。
 
-### 1.2 上流資料の確認（必須）
+### 1.2 チケットの確認（必須）
 
-対象コードが依拠する上流成果物を読み込む。読み込む対象は、対象 Step の work-breakdown（`ai-dev-framework/guide/work-breakdown/step*/review.md`）の「上流成果物（入力）」セクションを参照すること。
+対象 PR のブランチ名からチケット ID を特定し、チケットファイルを読む。
+チケットの配置先: `dev-journal/progress-management/tickets/`
 
-実装系 Step では、少なくとも以下を確認する。
+チケットから以下を把握し、レビューのスコープを確定する。
 
-- 直近の設計成果物（API、DB、認可、セキュリティ、監視、画面仕様など）
-- テスト方針・テストケース
-- 対象 Step の work-breakdown に列挙された固定事項・共通契約
-- その Step に関連する open issue
+- **責務**: この PR で実装すべき範囲。「含めない」に記載された機能はレビュースコープ外
+- **入力**: 参照すべき上流資料。ここに列挙された資料のみを読む
+- **完了条件**: PASS/FAIL の判定基準
 
 ---
 
@@ -33,7 +33,8 @@
 
 ### ステップ別観点
 
-該当 Step の work-breakdown ファイルにある「レビュー観点」セクションを参照すること。
+該当 Step の work-breakdown にあるレビュー観点を参照すること。
+パス: `ai-dev-framework/guide/work-breakdown/step{N}-*/review.md` の「レビュー観点」セクション。
 
 ### 判定基準
 
