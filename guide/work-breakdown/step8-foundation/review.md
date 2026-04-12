@@ -9,11 +9,15 @@
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | セキュリティヘッダー、認証フロー |
 | 監視・ログ設計 | `deliverables/docs/50_detail_design/monitoring.md` | 構造化ログの必須フィールド定義 |
 | UI コンポーネント設計 | `deliverables/docs/55_ui_component/common-components.md` | 共通 UI コンポーネントの Props 定義・配置パス |
+| インフラ ADR | `deliverables/docs/30_arch/adr/0004-infra.md` | ローカル開発構成（Docker Compose + MinIO） |
+| 環境構成 | `deliverables/docs/70_operations/env_config.md` | 環境変数表・.env.example サンプル |
+| ファイル設計 | `deliverables/docs/50_detail_design/files.md` | S3 互換サービス = MinIO の明記 |
+| テスト戦略 | `deliverables/docs/60_test/test_strategy.md` | シード対象のフィクスチャ定義（§4.2/4.3） |
 
 ## 完了条件
 
-- コンテナ起動コマンドで全サービス（DB・API・フロントエンド）が起動する
-- DB マイグレーションが正常終了し、テナント分離設定が適用されている
+- コンテナ起動コマンドで全サービス（DB・API・フロントエンド・MinIO）が起動する
+- DB マイグレーションが `docker compose up` で自動適用され、テナント分離設定が適用されている
 - バックエンドのビルドが通る
 - フロントエンドのビルドが通る
 - フロントエンドからヘルスチェックエンドポイントを呼び出してバックエンドと疎通できる
@@ -22,6 +26,9 @@
 - 全エンドポイントのスケルトン（空実装）が存在し、コンパイルが通る
 - テストコード実装（Step 9）が即座に開始できる状態になっている
 - 共通 UI コンポーネントが common-components.md の定義に従って実装され、フロントエンドのビルドが通る（Step 5.5 完了済みの場合のみ）
+- シード投入コマンドで `test_strategy.md §4.2/4.3` のフィクスチャが DB に投入され、`userMember` でブラウザログインできる
+- 添付ファイル機能が MinIO 経由で動作し、smoke_check.md の添付系チェック（SMK-030〜038）が実施可能な状態になっている
+- `README.md` にローカル開発の起動手順（`generate-keys.sh` → `docker compose up` → 自動 migration → seed 投入）が記載されている
 
 ## 品質ゲート
 
@@ -40,12 +47,18 @@
 
 ### 基盤構築固有
 
-#### 1. プロジェクト初期化（8-1, 8-2, 8-3, 8-11）
-- コンテナ起動コマンドで全サービスが起動するか
-- DB マイグレーションが正常終了し、テナント分離設定が適用されているか
+#### 1. プロジェクト初期化（8-1, 8-2, 8-3, 8-11, 8-12）
+- コンテナ起動コマンドで全サービス（DB・API・フロントエンド・MinIO）が起動するか
+- DB マイグレーションが `docker compose up` で自動適用され、テナント分離設定が適用されているか
 - バックエンド・フロントエンドのビルドが通るか
 - 初期データ（カテゴリ等）が投入されているか
 - DB ロール・権限が設計文書通りに作成されているか
+- シード投入 CLI（`cmd/seed/`）が存在し、`testutil/fixture.go` の `SeedFixtures()` を再利用してテナント A/B・4 ロール・6 レポートを投入できるか
+- シード投入後、`userMember` / `userApprover` / `userAccounting` / `userAdmin` それぞれでブラウザログインが成功するか
+- `docker-compose.yml` に `minio` サービスが定義され、api サービスに S3 関連環境変数（`S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME`）が注入されているか
+- 添付ファイルアップロード・ダウンロードが MinIO 経由で動作するか
+- `.env.example` の内容が `env_config.md` §環境変数表と一致しているか
+- `README.md` にローカル開発の正規起動シーケンス（`generate-keys.sh` → `docker compose up` → 自動 migration → seed 投入）と停止/リセット手順が記載されているか
 
 #### 2. 共通基盤（8-4）
 - 環境変数から DB 接続情報、認証鍵パス、CORS 許可オリジン、ログレベル等を読み込めるか
@@ -79,7 +92,7 @@
 - テナント/ユーザー/主要エンティティのフィクスチャファクトリが存在するか
 - HTTP テストヘルパー（認証付きリクエスト発行）が存在するか
 
-#### 5. CI/CD・開発者ツール・整理（8-9, 8-10, 8-11）
+#### 5. CI/CD・開発者ツール・整理（8-9, 8-10, 8-12）
 - CI パイプラインが動作するか（PR 時に lint / test / build が自動実行される）
 - デプロイ後のワークフロー定義が存在するか（E2E/スモークは枠のみで可）
 - 開発者ツールによる自動 format / lint が動作するか
