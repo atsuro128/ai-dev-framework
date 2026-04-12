@@ -18,6 +18,7 @@ Step 1〜5 の成果物から、テスト戦略・テストケース・トレー
 - CI 組み込み方針
 - テストデータ（フィクスチャ）設計
 - 要件 → 設計 → テストのトレーサビリティ
+- 手動動作確認・UAT の確認観点・範囲
 
 ## 上流成果物（入力）
 
@@ -37,6 +38,8 @@ Step 1〜5 の成果物から、テスト戦略・テストケース・トレー
 | テナント管理テストケース | `deliverables/docs/60_test/test_cases/tenant.md` |
 | 横断テストケース | `deliverables/docs/60_test/test_cases/cross-cutting.md` |
 | トレーサビリティ | `deliverables/docs/60_test/traceability.md` |
+| スモークチェックリスト | `deliverables/docs/60_test/manual_checklists/smoke_check.md` |
+| UAT チェックリスト | `deliverables/docs/60_test/manual_checklists/uat_check.md` |
 
 ## 各成果物の責務
 
@@ -100,17 +103,66 @@ Step 5.5 成果物（`55_ui_component/`）を入力として、以下のルー�
   - テストケースの詳細定義（test_cases/*.md に委譲）
   - 設計の詳細説明（各設計成果物に委譲）
 
+### manual_checklists/*.md
+
+- 目的:
+  - 自動テストでは検証できない、または自動テストを補完する手動確認観点を定義する
+  - Step 11（システムテスト・UAT）の確認者が、確認漏れなく作業できる状態を作る
+- 責務境界:
+  - **自動テストとの重複排除**: `traceability.md` を正本として参照し、自動テストでカバー済みの観点は再記載しない。手動チェックリストは「ブラウザでしか確認できない挙動」「人間の目でしか判定できない品質」に限定する
+  - **smoke_check.md と cross-cutting.md §E2E の線引き**:
+    - `cross-cutting.md §E2E`（自動テスト）: 業務成立性の検証（申請→承認→支払の状態遷移が正しく進むか）
+    - `smoke_check.md`（手動）: ブラウザ実挙動・表示崩れ・文言の自然さ・体感導線の確認。業務成立性そのものは扱わない
+  - **smoke_check.md と uat_check.md の線引き**:
+    - `smoke_check.md`: 開発者がデプロイ前に実施する「動作するか」の確認
+    - `uat_check.md`: ユーザーが実施する「要求を満たしているか」の受け入れ判定
+- 含めるべき内容:
+  - **smoke_check.md**（開発者視点のスモーク確認、Step 11-A で使用）:
+    - ロール別導線・画面遷移（ログイン直後の表示、非表示要素、遷移先）
+    - 通信中の挙動（二重押下防止、ローディング表示、処理中の disable）
+    - エラー表示の自然さ（401/403/404/409/422 のトースト・フォームエラーの文言と位置）
+    - 添付ファイルのブラウザ実挙動（5MB 境界、MIME 判定、ダウンロード、削除）
+    - レスポンシブ（PC / スマホ幅で主要画面が崩れないか）
+    - 日本語 UI（ラベル・エラー・トースト・日付表示の自然さ、英語混在の有無）
+    - タイムスタンプ/日付（JST 表示の整合性、タイムゾーンずれ）
+    - ページネーション・フィルタの動作（絞り込み後のページリセット等）
+    - キャッシュ/再読込整合性（承認後に pending から消える等）
+    - **扱わないもの**: 業務フロー成立性の検証（E2E 自動テストに委譲）
+  - **uat_check.md**（ユーザー視点の受け入れ確認、Step 11-F で使用）:
+    - 業務要件の妥当性（各ユースケースが実際の業務で達成できるか）
+    - 各ロール（Member / Approver / Accounting / Admin）の主要業務フロー
+    - UX の妥当性（操作感・用語・画面の分かりやすさ）
+  - 各項目に以下の列を含む:
+    - チェックID（SMK-XXX / UAT-XXX）
+    - 確認観点
+    - 対象画面・対象機能
+    - **前提データ**（投入すべきフィクスチャ・初期状態）
+    - **利用アカウント**（どのロールでログインするか）
+    - **開始状態**（どの画面から操作を開始するか）
+    - 操作手順
+    - 期待結果
+    - 確認者（開発者 / ユーザー）
+  - uat_check.md のみ追加列:
+    - **対応ユースケースID**（`usecases.md` の UC-XXX）
+    - **対応要件ID**（`requirements.md` または `policies.md` の ID）
+- 含めない内容:
+  - 自動テストで既にカバーされている観点の重複記載（補完するものに限る）
+  - テストコード・実装詳細
+  - 業務フロー成立性の検証（E2E 自動テストの領域）
+
 ## 正本テーブル
 
 | 情報カテゴリ | 正本文書 | 参照・要約を許可する文書 |
 |-------------|---------|------------------------|
-| テスト戦略・方針 | `test_strategy.md` | `test_cases/*.md`, `traceability.md` |
+| テスト戦略・方針 | `test_strategy.md` | `test_cases/*.md`, `traceability.md`, `manual_checklists/*.md` |
 | テストケース（機能別） | `test_cases/{機能名}.md` | `traceability.md` |
 | テストケース（横断・テナント分離・E2E） | `test_cases/cross-cutting.md` | `traceability.md` |
 | 要件→設計→テスト追跡 | `traceability.md` | なし |
 | 要件ID | `requirements.md`（Step 1 正本） | test_cases/*.md, traceability.md |
 | 状態遷移テスト定義 | `test_cases/reports.md` | `traceability.md`, `cross-cutting.md` |
 | E2E シナリオ | `test_cases/cross-cutting.md` | `traceability.md` |
+| 手動スモーク確認観点 | `manual_checklists/smoke_check.md` | Step 11-A チケット |
+| UAT 確認観点 | `manual_checklists/uat_check.md` | Step 11-F チケット |
 
 ## トレーサビリティ要件
 
@@ -152,6 +204,8 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 | テナント管理テストケース | `deliverables/docs/60_test/test_cases/tenant.md` | 6-B-7 |
 | 横断テストケース | `deliverables/docs/60_test/test_cases/cross-cutting.md` | 6-B-8 |
 | トレーサビリティ | `deliverables/docs/60_test/traceability.md` | 6-C |
+| スモークチェックリスト | `deliverables/docs/60_test/manual_checklists/smoke_check.md` | 6-D |
+| UAT チェックリスト | `deliverables/docs/60_test/manual_checklists/uat_check.md` | 6-D |
 
 ---
 
@@ -169,6 +223,7 @@ Step 着手時に、指揮役が以下の手順でチケットを起票し、pro
 | 6-B-7 | テナント管理テストケース定義 | 機能 | 6-A | 未着手 |
 | 6-B-8 | 横断テストケース定義 | 横断 | 6-B-1〜7 | 未着手 |
 | 6-C | トレーサビリティ定義 | 横断 | 6-B-1〜8 | 未着手 |
+| 6-D | 手動チェックリスト定義 | 横断 | 6-C | 未着手 |
 
 ### 依存グラフ
 
@@ -179,7 +234,7 @@ Step 5.5 完了
        ├→ 6-B-1 (認証TC)          ─┐
        ├→ 6-B-2 (レポートTC)      ─┤
        ├→ 6-B-3 (明細TC)          ─┤
-       ├→ 6-B-4 (添付TC)          ─┤→ 6-B-8 (横断TC) → 6-C (トレーサビリティ)
+       ├→ 6-B-4 (添付TC)          ─┤→ 6-B-8 (横断TC) → 6-C (トレーサビリティ) → 6-D (手動チェックリスト)
        ├→ 6-B-5 (ワークフローTC)  ─┤
        ├→ 6-B-6 (ダッシュボードTC) ─┤
        └→ 6-B-7 (テナント管理TC)  ─┘
@@ -345,3 +400,60 @@ Step 5.5 完了
   - 全要件ID の設計反映先とテスト反映先が記載されている
   - 未カバーの要件が備考欄に明記されている
   - Step 9 の実装者が「どの要件がどのテストで保証されているか」を一覧から確認できる
+
+### 6-D: 手動チェックリスト定義
+
+- **入力**:
+  - test_strategy.md（6-A）
+  - **traceability.md（6-C）** — 自動テストでカバー済みの観点を確認し、重複排除するための正本
+  - 全 test_cases/*.md
+  - 画面仕様（`deliverables/docs/50_detail_design/screens/*.md`）
+  - ユースケース（`deliverables/docs/10_requirements/usecases.md`）
+  - 要件（`deliverables/docs/10_requirements/requirements.md`、`policies.md`）
+- **出力**:
+  - `deliverables/docs/60_test/manual_checklists/smoke_check.md`（11-A で使用）
+  - `deliverables/docs/60_test/manual_checklists/uat_check.md`（11-F で使用）
+- **依存の根拠**:
+  - 6-C（traceability.md）に依存する理由は、自動テストとの重複排除の正本として traceability.md を参照する必要があるため
+  - traceability.md の実際の列は `要件ID / 要件概要 / 設計反映先 / BE テスト反映先 / FE テスト反映先 / 備考` であり、以下のルールで手動確認が必要な要件を特定する:
+    - **BE テスト反映先 と FE テスト反映先 の両方が `-`（自動テスト非該当）** の要件 → 自動テストで担保されていない。手動チェック候補
+    - **備考欄に「自動テスト対象外」「運用確認項目」等の注記がある要件** → 自動テストでは補いきれないため手動チェック候補
+    - 上記以外（テスト反映先が埋まっており備考に特記なし）→ 自動テストで担保済み。手動チェックに含めない
+- **作業内容**:
+  - 上記ルールで traceability.md を走査し、手動確認すべき要件を特定する
+  - 特定した要件を smoke_check.md / uat_check.md に振り分ける（開発者視点 / ユーザー視点）
+  - 自動テストでは検証できない、または自動テストを補完する必要がある観点を抽出する
+  - **smoke_check.md**（開発者視点のスモーク確認。業務成立性そのものは E2E 自動テストに委譲）:
+    - ロール別導線（ログイン直後の表示、403 時のリダイレクト、非表示要素の確認）
+    - 通信中の挙動（二重押下防止、ローディング表示、処理中の disable）
+    - エラー表示（401/403/404/409/422 時のトースト・フォームエラーの文言と位置）
+    - 添付ファイルのブラウザ実挙動（5MB 境界、MIME、ダウンロード、削除）
+    - レスポンシブ（PC / スマホ幅で主要画面が崩れないか）
+    - 日本語 UI（ラベル・エラー・トースト・日付表示の自然さ）
+    - タイムスタンプ/日付（JST 表示の整合性）
+    - ページネーション/フィルタ（絞り込み後の動作、ページリセット）
+    - キャッシュ/再読込整合（承認後に pending から消える、支払後に payable から消える、ダッシュボード件数更新）
+  - **uat_check.md**（ユーザー視点の受け入れ確認）:
+    - 業務要件の妥当性（ユースケース UC-XXX が実際に達成できるか）
+    - 各ロール（Member / Approver / Accounting / Admin）の主要業務フロー
+    - UX の妥当性（操作感・用語・画面の分かりやすさ）
+  - 各項目に以下の列を記載（共通）:
+    - チェックID（SMK-XXX / UAT-XXX）
+    - 確認観点
+    - 対象画面・対象機能
+    - 前提データ（投入すべきフィクスチャ・初期状態）
+    - 利用アカウント（ロール）
+    - 開始状態（操作開始画面）
+    - 操作手順
+    - 期待結果
+    - 確認者（開発者 / ユーザー）
+  - uat_check.md のみ追加列:
+    - 対応ユースケースID（`usecases.md` の UC-XXX）
+    - 対応要件ID（`requirements.md` または `policies.md` の ID）
+- **完了条件**:
+  - smoke_check.md に 11-A で使用する確認項目が網羅されている（上記9観点）
+  - uat_check.md に 11-F で使用する確認項目が網羅されている（ユースケース・ロール別フロー・UX）
+  - 各項目に標準列（チェックID・確認観点・対象・前提データ・利用アカウント・開始状態・操作手順・期待結果・確認者）が全て記載されている
+  - uat_check.md の各項目に対応ユースケースID／要件ID が記載されている
+  - traceability.md を参照した結果として、自動テストで既にカバーされている観点との重複が排除されている
+  - smoke_check.md が業務フロー成立性の検証（E2E 自動テストの領域）を含んでいない

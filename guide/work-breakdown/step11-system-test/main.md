@@ -34,12 +34,12 @@
 
 | ID | タスク | 入力 | 出力 | 依存 | 並列可 | 状態 |
 |----|--------|------|------|------|--------|------|
-| 11-A | ローカル動作確認 | docker-compose.yml, screens/*.md | 粗出し issue リスト | Step 10 全完了（10-A〜10-G） | — | 未着手 |
+| 11-A | ローカル動作確認 | docker-compose.yml, screens/*.md, manual_checklists/smoke_check.md | 粗出し issue リスト | Step 10 全完了（10-A〜10-G） | — | 未着手 |
 | 11-B | 横断テスト（Go） | test_strategy.md, test_cases/cross-cutting.md §1§2§4, 全機能の実装コード | cross_cutting_test.go, rate_limit_test.go | 11-A | 11-C と並列可 | 未着手 |
 | 11-C | E2E テスト（Playwright） | test_strategy.md §10, test_cases/cross-cutting.md §3, 全機能の実装コード | e2e/ 配下のテストコード・設定 | 11-A | 11-B と並列可 | 未着手 |
 | 11-D | 横断レビュー | 全機能の実装コード・テストコード, 設計成果物全体 | レビューレポート | 11-B, 11-C | — | 未着手 |
 | 11-E | デプロイ・スモークテスト | 運用設計, deploy.yml, architecture.md, ADR-0004 | デプロイ済み環境, スモークテスト結果 | 11-D | — | 未着手 |
-| 11-F | UAT | デプロイ済み環境, screens/*.md | UAT 確認結果（ブロッカー issue の有無） | 11-E | — | 未着手 |
+| 11-F | UAT | デプロイ済み環境, screens/*.md, manual_checklists/uat_check.md, usecases.md | UAT 確認結果（ブロッカー issue の有無） | 11-E | — | 未着手 |
 
 ### 依存グラフ
 
@@ -72,18 +72,20 @@ Step 10 全完了（10-A〜10-G）
 
 ### 11-A: ローカル動作確認
 
-- **入力**: `docker-compose.yml`、画面仕様（`deliverables/docs/50_detail_design/screens/*.md`）
+- **入力**:
+  - `docker-compose.yml`
+  - 画面仕様（`deliverables/docs/50_detail_design/screens/*.md`）
+  - **スモークチェックリスト（`deliverables/docs/60_test/manual_checklists/smoke_check.md`）** — Step 6-D 成果物、確認項目の正本
 - **出力**: 粗出し issue リスト（画面の崩れ、操作不能、明らかなバグ）
 - **作業内容**:
   - `docker compose up` でフロントエンド・API・DB・（必要に応じて MinIO）をローカル起動
-  - ユーザーがブラウザで全画面を操作し、目視で粗出しを行う
-  - 主要フロー（申請 → 承認 → 支払）を手動で通す
+  - **smoke_check.md の全項目**をブラウザで実施（ロール別導線、通信中の挙動、エラー表示、添付、レスポンシブ、日本語 UI、タイムスタンプ、ページネーション、キャッシュ整合性）
   - 発見した問題を issue として起票（ブロッカー / 非ブロッカーを分類）
   - ブロッカーがあれば修正してから次のタスクに進む
 - **完了条件**:
   - docker compose でフロントエンド・API・DB が起動し、ブラウザからアクセスできる
-  - ユーザーが全画面を操作し、ブロッカーとなる問題がない（または修正済み）
-  - 主要フロー（申請 → 承認 → 支払）が手動操作で通る
+  - `smoke_check.md` の全項目が実施され、結果が記録されている
+  - ブロッカーとなる問題がない（または修正済み）
 
 ### 11-B: 横断テスト（Go）
 
@@ -152,11 +154,18 @@ Step 10 全完了（10-A〜10-G）
 
 ### 11-F: UAT
 
-- **入力**: デプロイ済み環境、画面仕様（`deliverables/docs/50_detail_design/screens/*.md`）
+- **入力**:
+  - デプロイ済み環境
+  - 画面仕様（`deliverables/docs/50_detail_design/screens/*.md`）
+  - **UAT チェックリスト（`deliverables/docs/60_test/manual_checklists/uat_check.md`）** — Step 6-D 成果物、受け入れ確認項目の正本
+  - ユースケース（`deliverables/docs/10_requirements/usecases.md`）
 - **出力**: UAT 確認結果（ブロッカー issue の有無）
 - **作業内容**:
-  - 全画面の目視確認
-  - 主要フローの操作確認（申請 → 承認 → 支払）
-  - UX の妥当性確認
+  - **uat_check.md の全項目**をユーザー視点で実施
+  - 各ロール（Member / Approver / Accounting / Admin）の主要業務フローを確認
+  - 業務要件（ユースケース）の妥当性確認
+  - UX の妥当性確認（操作感・用語・画面の分かりやすさ）
 - **完了条件**:
-  - ユーザーが全画面・主要フローを確認し、ブロッカーとなる問題がないこと
+  - `uat_check.md` の全項目が実施され、結果が記録されている
+  - 各項目の対応ユースケースID／要件ID が確認されている
+  - ブロッカーとなる問題がないこと

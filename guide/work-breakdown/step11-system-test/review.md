@@ -9,6 +9,9 @@
 | セキュリティ設計 | `deliverables/docs/50_detail_design/security.md` | 非機能テストの根拠 |
 | 全機能の実装コード | バックエンド / フロントエンドディレクトリ | 横断テスト・横断レビューの対象 |
 | 画面仕様（機能別） | `deliverables/docs/50_detail_design/screens/*.md` | UAT の確認基準 |
+| スモークチェックリスト | `deliverables/docs/60_test/manual_checklists/smoke_check.md` | 11-A ローカル動作確認の実施項目 |
+| UAT チェックリスト | `deliverables/docs/60_test/manual_checklists/uat_check.md` | 11-F UAT の実施項目 |
+| ユースケース | `deliverables/docs/10_requirements/usecases.md` | 11-F UAT の業務要件妥当性確認の根拠 |
 | 運用設計 | `deliverables/docs/70_operations/` | デプロイ環境構築の手順・環境変数の参照 |
 | ADR: インフラ選定 | `deliverables/docs/30_arch/adr/0004-infra.md` | 環境構成・構成差分・ポートフォリオ対応方針 |
 | デプロイワークフロー | `.github/workflows/deploy.yml` | デプロイパイプラインの有効化 |
