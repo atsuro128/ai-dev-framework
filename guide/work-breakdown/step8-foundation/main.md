@@ -34,6 +34,7 @@
 | CI 設定 | .github/workflows/ |
 | 開発者ツール設定 | .claude/hooks/ |
 | 共通 UI コンポーネント | フロントエンド components/ |
+| ディレクトリ構成ドキュメント | `deliverables/docs/80_foundation/directory_structure.md` |
 
 ## タスクカテゴリと導出ルール
 
@@ -160,6 +161,7 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
 | テスト基盤 | バックエンド testutil/ | 8-8 |
 | CI 設定 | .github/workflows/ | 8-9 |
 | 開発者ツール設定 | .claude/hooks/ | 8-10 |
+| ディレクトリ構成ドキュメント | `deliverables/docs/80_foundation/directory_structure.md` | 8-12 |
 
 ---
 
@@ -324,9 +326,10 @@ Step 9 / Step 10 の担当を並列着手させる前に、以下を Step 8 で�
 ### 8-12: 整理
 
 - **入力**: なし
-- **出力**: クリーンアップされたリポジトリ
+- **出力**: クリーンアップされたリポジトリ、`deliverables/docs/80_foundation/directory_structure.md`
 - **作業内容**:
   - 不要ディレクトリの削除
   - .gitignore にシークレットファイル、依存パッケージ、バイナリ等を追加
   - 環境変数テンプレートファイルに必要な変数を列挙
-- **完了条件**: 不要ディレクトリが削除され、.gitignore と環境変数テンプレートが整備されている
+  - ディレクトリ構成ドキュメントの作成（Step 8 完了時点のリポジトリ構造をスナップショットとして記録）
+- **完了条件**: 不要ディレクトリが削除され、.gitignore と環境変数テンプレートが整備されている。ディレクトリ構成ドキュメントが作成されている

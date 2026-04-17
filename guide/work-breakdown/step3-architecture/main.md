@@ -36,6 +36,7 @@ Step 1 の非機能要求と Step 2 のドメイン設計を入力に、シス�
 | ADR: RLS テナント分離 | `deliverables/docs/30_arch/adr/0003-rls-tenant-isolation.md` |
 | ADR: インフラ選定 | `deliverables/docs/30_arch/adr/0004-infra.md` |
 | ADR: 監視・ログ戦略 | `deliverables/docs/30_arch/adr/0005-monitoring-logging.md` |
+| ADR: JWT 署名アルゴリズム | `deliverables/docs/30_arch/adr/0006-jwt-signing-algorithm.md` |
 | アーキテクチャ設計 | `deliverables/docs/30_arch/architecture.md` |
 | 構成図・フロー図 | `deliverables/docs/30_arch/diagrams.md` |
 
@@ -101,6 +102,7 @@ Step 1 の非機能要求と Step 2 のドメイン設計を入力に、シス�
 | RLS テナント分離の判断根拠 | `adr/0003-rls-tenant-isolation.md` | `architecture.md`, Step 5 の `db_schema.md` |
 | インフラ構成の判断根拠 | `adr/0004-infra.md` | `architecture.md` |
 | 監視・ログ戦略の判断根拠 | `adr/0005-monitoring-logging.md` | `architecture.md`, Step 5 の `monitoring.md` |
+| JWT 署名アルゴリズムの判断根拠 | `adr/0006-jwt-signing-algorithm.md` | `architecture.md`, Step 5 の `security.md` |
 | システム全体の設計仕様 | `architecture.md` | Step 4, Step 5 の下流文書 |
 | 構成図・フロー図 | `diagrams.md` | `architecture.md`（参照のみ） |
 | 非機能要求（要件レベル） | Step 1 の `requirements.md` | `architecture.md`（マッピングテーブルで参照） |
@@ -147,7 +149,8 @@ architecture.md には以下の運用観点の概要を含める。
 | 3-3 | ADR: RLS テナント分離 | domain_model.md §不変条件, requirements.md §セキュリティ, ADR 0002 | `adr/0003-rls-tenant-isolation.md` | 3-2 | No | 未着手 |
 | 3-4 | ADR: インフラ選定 | requirements.md §パフォーマンス, §可用性, §データ | `adr/0004-infra.md` | - | Yes | 未着手 |
 | 3-7 | ADR: 監視・ログ戦略 | requirements.md §可用性, §可観測性, ADR 0004 | `adr/0005-monitoring-logging.md` | 3-4 | No | 未着手 |
-| 3-5 | アーキテクチャ設計 | 全 ADR（3-1〜3-7） | `architecture.md` | 3-1,3-2,3-3,3-4,3-7 | No | 未着手 |
+| 3-8 | ADR: JWT 署名アルゴリズム | requirements.md §セキュリティ, ADR 0001 | `adr/0006-jwt-signing-algorithm.md` | 3-1 | No | 未着手 |
+| 3-5 | アーキテクチャ設計 | 全 ADR（3-1〜3-8） | `architecture.md` | 3-1,3-2,3-3,3-4,3-7,3-8 | No | 未着手 |
 | 3-6 | 構成図・データフロー図 | `architecture.md` | `diagrams.md` | 3-5 | No | 未着手 |
 
 ### 依存グラフ
@@ -155,10 +158,11 @@ architecture.md には以下の運用観点の概要を含める。
 ```
 3-1 (tech-stack) ─────────────────┐
 3-2 (multi-tenant) ─→ 3-3 (RLS) ─→ 3-5 (architecture) → 3-6 (diagrams)
-3-4 (infra) ─→ 3-7 (monitoring) ─┘
+3-4 (infra) ─→ 3-7 (monitoring) ─┤
+3-1 (tech-stack) ─→ 3-8 (jwt) ───┘
 ```
 
-**並列実行パターン**: 3-1, 3-2, 3-4 を同時実行 → 3-3, 3-7 を同時実行 → 3-5 → 3-6
+**並列実行パターン**: 3-1, 3-2, 3-4 を同時実行 → 3-3, 3-7, 3-8 を同時実行 → 3-5 → 3-6
 
 ## タスク詳細
 
@@ -213,6 +217,17 @@ architecture.md には以下の運用観点の概要を含める。
 - **依存**: 3-4 のインフラ選定が確定していること
 - **参照先**: requirements.md §パフォーマンス目標, §可用性・ヘルスチェック
 - **完了条件**: 「何を監視し、どう記録するか」の方針が ADR として読める。末尾に「反映先: architecture.md §X」を記載する
+
+### 3-8: ADR — JWT 署名アルゴリズム
+
+- **判断対象**: JWT 署名アルゴリズムの選定（RS256 / EdDSA / ML-DSA）
+- **書くべきこと**:
+  - 候補アルゴリズムの比較（鍵長、性能、ライブラリ成熟度）
+  - NIST ガイドラインに対する立場（PQC 移行推奨への対応方針）
+  - RS256 維持の判断根拠（MVP スコープでの妥当性）
+- **依存**: 3-1 の技術スタック選定が確定していること
+- **参照先**: requirements.md §セキュリティ, ADR 0001
+- **完了条件**: 「なぜ RS256 を維持するか」の判断根拠が ADR として読める。末尾に「反映先: architecture.md §X」を記載する
 
 ### 3-5: アーキテクチャ設計
 
