@@ -2,6 +2,22 @@
 
 ## Step 1: 対象 PR とチケットの確認
 
+### 1.0 ブランチ操作の禁止（必須）
+
+`git checkout` / `git switch` 等で main リポジトリのブランチを切り替えてはならない。理由:
+
+- main が PR ブランチに残ると、後続の worktree 作成が誤ったベースから切られる
+- 他セッションの作業に影響する
+
+PR のコードを読むには checkout ではなく以下を使うこと:
+
+- `gh pr diff <PR番号>` — 変更 diff
+- `gh pr view <PR番号> --json files` — 変更ファイル一覧
+- `git show origin/<PRブランチ>:<パス>` — 特定 ref のファイル内容
+- `git diff origin/master...origin/<PRブランチ> -- <パス>` — ref 間の diff
+
+レビュー中に一時的に checkout する必要が生じた場合でも、レビュー完了前に必ず master へ戻すこと。
+
 ### 1.1 対象 PR
 
 対象 PR の番号・ブランチ名・変更ファイルを `gh pr view <PR番号>` および `gh pr diff <PR番号>` で確認する。
