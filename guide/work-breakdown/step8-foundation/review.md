@@ -116,3 +116,6 @@
 - レイアウトコンポーネントがレスポンシブ対応しているか（AppSidebar: md 以上で permanent, md 未満で temporary）
 - AppToast の AuthLayout 配下除外ルールが守られているか
 - フロントエンドのビルドが通るか
+- AppToast / AppAlert 等のエラー表示コンポーネントを利用する箇所で、onError ハンドラが `err.message` をそのまま使用しているか（ハードコード文言で上書きしていないか）
+- onError ハンドラが `err` 引数を受け取っているか（`onError: () => setError(...)` のような引数なしで `err` を握り潰すパターンがないか）
+- `error-messages.ts` の `SERVER_ERROR_MESSAGES` に定義済みの文言と同一のハードコードがコンポーネント内に重複していないか（文言変更時の二重管理を防ぐ）

@@ -81,6 +81,9 @@
 - コンポーネント分割が `55_ui_component/screens/*.md` のコンポーネントツリーに従っているか
 - Props 型定義が `55_ui_component/screens/*.md` の Props 型定義と一致しているか
 - カスタム Hook の利用方式が `55_ui_component/state-management.md` の設計に従っているか
+- onError / catch で `err.message` を使用しているか（ハードコード文言で `err.message` を上書きしていないか）（`state-management.md` §6.5.3 / `.claude/rules/implementation-workflow.md` 「FE エラーハンドリング」参照）
+- onError ハンドラが `err` 引数を受け取っているか（`onError: () => setError(...)` のような引数なしで `err` を握り潰すパターンがないか）
+- `error-messages.ts` の `SERVER_ERROR_MESSAGES` に定義済みの文言と同一のハードコードがコンポーネント内に重複していないか
 
 #### 6. 統合確認
 - バックエンド / フロントエンドを通した主要フローが成立しているか
