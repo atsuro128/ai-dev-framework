@@ -8,6 +8,7 @@
 - タスク着手前に依存先が全て `完了` であることを progress.md で確認する
 - 計画策定は architect エージェントに委譲する（1タスク1エージェント）
 - architect の計画結果を受けてから実装エージェントに渡す
+- work-breakdown からチケットを起票した後、実装・成果物作成に渡す前にチケットレビューを実施する
 
 #### 実行時
 - サブエージェントは `run_in_background: true` で起動する
@@ -68,20 +69,25 @@
    - チケットテンプレート（templates/ticket-template.md）に従い、各成果物のチケットファイルを作成
    - progress.md にチケット一覧と状態を記載
    ↓
-1. 成果物作成（各 Step の担当エージェント）
+1. チケットレビュー（reviewer エージェント）
+   - `ai-dev-framework/agents/ticket-review-procedure.md` に従い、チケットが work-breakdown から正しく導出されているか確認する
+   - FIX → チケット修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
+   - ESCALATE → work-breakdown または上流成果物の修正・ユーザー判断を行ってから再レビューする
+   ↓
+2. 成果物作成（各 Step の担当エージェント）
    - 成果物テンプレート（templates/docs-v2/ 配下の対応ファイル）があれば参照する
    ↓
-2. 内部レビュー（reviewer エージェント）
+3. 内部レビュー（reviewer エージェント）
    - 結果は指揮役に返すのみ（review-findings にファイルを作成しない）
    - 品質ゲート判定（下記基準）
    - FIX → 修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
    ↓
-3. ユーザーにコミットを提案 → コミット
+4. ユーザーにコミットを提案 → コミット
    ↓
-4. codex レビュー（/codex-review）
+5. codex レビュー（/codex-review）
    - codex が review-findings/open/ に指摘を起票する
    ↓
-5. codex 指摘対応（/review-findings）
+6. codex 指摘対応（/review-findings）
 ```
 
 ### PR フロー
@@ -91,11 +97,16 @@
    - work-breakdown のタスク一覧 + 上流成果物を入力に、チケットを起票
    - progress.md にチケット一覧と状態を記載
    ↓
-1. 実装 + PR 作成（/implement {チケット or issue}）
+1. チケットレビュー（reviewer エージェント）
+   - `ai-dev-framework/agents/ticket-review-procedure.md` に従い、チケットが work-breakdown から正しく導出されているか確認する
+   - FIX → チケット修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
+   - ESCALATE → work-breakdown または上流成果物の修正・ユーザー判断を行ってから再レビューする
+   ↓
+2. 実装 + PR 作成（/implement {チケット or issue}）
    - 計画読み込み → 依存チェック → エージェント起動 → PR 作成まで一括
    - ブランチ命名: `step{N}/{チケットID}-{概要}` (例: `step8/8-1-dev-environment`)
    ↓
-2. ローカルテスト実行・確認（指揮役）
+3. ローカルテスト実行・確認（指揮役）
    - `/test` スキルでローカルテストを実行（lint / test / build）
    - PASS → 次へ
    - FAILURE → 失敗ログを確認し、修正規模で判断:
@@ -103,22 +114,22 @@
      - それ以上 → 実装担当に差し戻して修正を指示（同じブランチに push）
    - 修正後の再テストも同様に確認（最大 2 回。超えたらユーザーに報告）
    ↓
-3. 内部レビュー（reviewer エージェント — PR 番号を指定）
+4. 内部レビュー（reviewer エージェント — PR 番号を指定）
    - reviewer が gh pr review で指摘を投稿
    - 品質ゲート判定（下記基準）
    - FIX → 修正 → 同じ reviewer で再レビュー（PASS まで繰り返す）
    ↓
-4. codex レビュー（/codex-review — PR 番号を指定）
+5. codex レビュー（/codex-review — PR 番号を指定）
    - codex が gh pr review で指摘を投稿
    - FIX → 修正 → 同じ codex で再レビュー（PASS まで繰り返す）
    - 対応不要と判断した指摘は PR コメントで理由を明記し、再レビューを依頼する
    - 修正で対応した指摘も PR コメントで対応内容を明記する（codex が未対応と誤判断するのを防ぐ）
    ↓
-5. マージ前の最新化
+6. マージ前の最新化
    - git fetch origin master && git merge origin/master でコンフリクトがないことを確認
    - コンフリクトがあれば feature ブランチ上で解消して push
    ↓
-6. スカッシュマージ
+7. スカッシュマージ
    - `gh pr merge --squash` でマージする（`--delete-branch` は付けない — ブランチは保持する）
    - チケットが残っていれば手順 1 に戻る
 ```
