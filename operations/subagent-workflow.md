@@ -2,7 +2,7 @@
 
 ## 概要
 
-親エージェント（Claude Code のメインセッション）が**指揮役**として 15 体のサブエージェントを呼び出し、成果物を作り上げるワークフロー。
+親エージェント（Claude Code のメインセッション）が**指揮役**として 8 体のサブエージェントを呼び出し、成果物を作り上げるワークフロー。
 指揮役はタスクの分配・品質ゲートの判定・ユーザーへの確認を担い、自身では成果物を直接書かない。
 
 > この文書は「推奨パターン」を示す。実際の運用は `work-breakdown/` と `progress.md`（チケット一覧）を正とし、ここに書かれたエージェント構成や順序を固定ルールとして扱わない。
@@ -112,8 +112,8 @@ reviewer エージェントのレポートに基づき判定:
 
 ```
 Lead
- 1. basic-designer を起動: screens.md + ui_flow.md を作成
- 2. design-unit-reviewer を起動: 上流整合性レビュー
+ 1. designer を起動: screens.md + ui_flow.md を作成
+ 2. reviewer を起動: 上流整合性レビュー（設計単体レビュー）
  3. 品質ゲート判定
  4. ユーザーにコミット確認
 ```
@@ -131,9 +131,9 @@ Lead
  1. progress.md にチケットを起票（work-breakdown のタスク一覧を元に）
  2. ユーザーにチケット内容を提示 → 合意（必要な場合）
  3. チケットに従いタスクを実行
- 4. タスク完了ごとに design-unit-reviewer でレビュー
- 5. 全タスク完了後: 必要なら統合担当を起動して最終整合
- 6. design-cross-reviewer で横断レビュー
+ 4. タスク完了ごとに reviewer でレビュー（設計単体レビュー）
+ 5. 全タスク完了後: 必要なら architect を起動して最終統合（authz.md）
+ 6. reviewer で横断レビュー（設計横断レビュー）
  7. /codex-review（Step 成果物完成後の外部レビュー）
 ```
 
@@ -174,8 +174,8 @@ Lead
 
 ```
 Lead
- 1. test-designer を起動 → test_strategy.md, test_cases.md
- 2. test-reviewer でテスト設計をレビュー
+ 1. designer を起動 → test_strategy.md, test_cases.md（テスト設計）
+ 2. reviewer でテスト設計をレビュー（テストレビュー）
  3. ユーザーにコミット確認
 ```
 
@@ -184,7 +184,7 @@ Lead
 ```
 Lead
  1. platform-builder を起動 → ディレクトリ構造、ミドルウェア、Docker、CI
- 2. impl-unit-reviewer で基盤をレビュー
+ 2. reviewer で基盤をレビュー（実装単体レビュー）
  3. ユーザーにコミット確認
 ```
 
@@ -195,9 +195,9 @@ Lead
 ```
 Lead
  1. test-implementer を起動（必要なら機能別に並列）
- 2. test-reviewer または impl-unit-reviewer でレビュー
+ 2. reviewer でレビュー（テストレビューまたは実装単体レビュー）
  3. backend-developer / frontend-developer を起動（work-breakdown の作業ルールに従う）
- 4. impl-unit-reviewer でレビュー
+ 4. reviewer でレビュー（実装単体レビュー）
  5. 品質ゲート判定
  6. ユーザーにコミット確認（機能単位）
 ```
@@ -207,8 +207,8 @@ Lead
 ```
 Lead
  1. 全機能の実装完了後:
-    - test-reviewer: テスト網羅性・品質チェック
-    - impl-cross-reviewer: 全機能横断 + セキュリティ + 設計整合性
+    - reviewer: テスト網羅性・品質チェック（テストレビュー）
+    - reviewer: 全機能横断 + セキュリティ + 設計整合性（実装横断レビュー）
  2. 品質ゲート判定（blocker は必ず修正）
  3. ユーザーにコミット確認
  4. /codex-review

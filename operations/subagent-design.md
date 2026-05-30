@@ -2,7 +2,7 @@
 
 ## 概要
 
-Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロール）** に対応したカスタムサブエージェント（全15体）を `.claude/agents/` に配置する。
+設計フェーズ（Step 4〜5）および実装フェーズ（Step 6+）において、**役割（ロール）** に対応したカスタムサブエージェント（全 8 体）を `.claude/agents/` に配置する。
 計画者・設計者・実装者・レビュー者の役割分担で、並列化・品質ゲート・専門性の分離を実現する。
 
 > この文書はエージェント設計のカタログであり、実運用の固定手順ではない。実際の起用有無・順序・役割分担は `work-breakdown/` と `progress.md`（チケット一覧）を正とする。
@@ -11,30 +11,16 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 
 ## エージェント一覧
 
-### 設計フェーズ（Step 4〜5）— 6 体
-
 | # | Agent | Role | Model | 権限 | 配置ファイル |
 |---|-------|------|-------|------|------------|
-| 1 | `design-architect` | 計画者・統合者 | opus | Write（統合成果物）+ チケット起票支援 | `.claude/agents/design-architect.md` |
-| 2 | `basic-designer` | 基本設計者 | opus | Write | `.claude/agents/basic-designer.md` |
-| 3 | `detail-designer` | 詳細設計者 | opus | Write | `.claude/agents/detail-designer.md` |
-| 4 | `db-designer` | DB設計者 | opus | Write | `.claude/agents/db-designer.md` |
-| 5 | `design-unit-reviewer` | 単体レビュー者 | opus | Read-only | `.claude/agents/design-unit-reviewer.md` |
-| 6 | `design-cross-reviewer` | 横断レビュー者 | opus | Read-only | `.claude/agents/design-cross-reviewer.md` |
-
-### 実装フェーズ（Step 6+）— 9 体
-
-| # | Agent | Role | Model | 権限 | 配置ファイル |
-|---|-------|------|-------|------|------------|
-| 7 | `impl-architect` | 計画者 | opus | Read-only + Bash（チケット起票支援） | `.claude/agents/impl-architect.md` |
-| 8 | `test-designer` | テスト設計者 | sonnet | Write | `.claude/agents/test-designer.md` |
-| 9 | `test-implementer` | テスト実装者 | sonnet | Write + Bash | `.claude/agents/test-implementer.md` |
-| 10 | `test-reviewer` | テストレビュー者 | sonnet | Read-only + Bash | `.claude/agents/test-reviewer.md` |
-| 11 | `platform-builder` | 基盤実装者（初回のみ） | sonnet | Write + Bash | `.claude/agents/platform-builder.md` |
-| 12 | `frontend-developer` | フロント実装者 | sonnet | Write + Bash | `.claude/agents/frontend-developer.md` |
-| 13 | `backend-developer` | バック実装者 | sonnet | Write + Bash | `.claude/agents/backend-developer.md` |
-| 14 | `impl-unit-reviewer` | 単体レビュー者 | opus | Read-only + Bash | `.claude/agents/impl-unit-reviewer.md` |
-| 15 | `impl-cross-reviewer` | 横断レビュー者 | opus | Read-only + Bash | `.claude/agents/impl-cross-reviewer.md` |
+| 1 | `architect` | 計画者・統合者（設計・実装フェーズ共通） | opus | Write（統合成果物）+ Bash（チケット起票支援） | `.claude/agents/architect.md` |
+| 2 | `designer` | 設計者（画面・API・DB・セキュリティ・監視・テスト設計） | opus | Write | `.claude/agents/designer.md` |
+| 3 | `reviewer` | レビュー者（設計単体・設計横断・実装単体・実装横断・テスト品質） | opus | Read-only + Bash | `.claude/agents/reviewer.md` |
+| 4 | `platform-builder` | 基盤実装者（初回のみ） | sonnet | Write + Bash | `.claude/agents/platform-builder.md` |
+| 5 | `backend-developer` | バック実装者 | sonnet | Write + Bash | `.claude/agents/backend-developer.md` |
+| 6 | `frontend-developer` | フロント実装者 | sonnet | Write + Bash | `.claude/agents/frontend-developer.md` |
+| 7 | `test-implementer` | テスト実装者 | sonnet | Write + Bash | `.claude/agents/test-implementer.md` |
+| 8 | `ops-writer` | 運用資料ライター | sonnet | Write | `.claude/agents/ops-writer.md` |
 
 ---
 
@@ -44,19 +30,20 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 
 | Model | 用途 | 対象エージェント |
 |-------|------|----------------|
-| **opus** | 設計判断・複数ドキュメント横断の推論・品質ゲート | 設計フェーズ全体、architect、reviewer |
-| **sonnet** | 明確な仕様に基づく実装作業 | developer、test-designer、test-implementer、platform-builder |
+| **opus** | 設計判断・複数ドキュメント横断の推論・品質ゲート | architect、designer、reviewer |
+| **sonnet** | 明確な仕様に基づく実装作業・運用資料更新 | platform-builder、backend-developer、frontend-developer、test-implementer、ops-writer |
 
-設計フェーズは上流成果物の解釈と判断が必要なため全エージェントを opus とした。
+設計フェーズは上流成果物の解釈と判断が必要なため architect / designer / reviewer を opus とした。
 実装フェーズは設計ドキュメントという明確な仕様が入力となるため sonnet で十分。
-ただし実装フェーズでもレビュー（unit/cross）は品質判断が必要なため opus とした。
+ただし reviewer は実装フェーズでも品質判断が必要なため opus を維持する。
 
 ### 権限設計
 
-- **Read-only**: レビュー者（分析のみ、成果物は変更しない）
-- **Write（統合成果物のみ）**: design-architect（最終統合。チケット起票は指揮役が行う）
-- **Write**: 設計者・実装者（成果物を作成・編集する）
-- **Bash**: 実装フェーズのエージェント（ビルド確認・テスト実行・静的解析に使用）
+- **Read-only + Bash**: reviewer（分析・静的解析のみ、成果物は変更しない）
+- **Write（統合成果物のみ）+ Bash**: architect（最終統合とチケット起票支援。チケット起票は指揮役が行う）
+- **Write**: designer（設計成果物を作成・編集する）
+- **Write + Bash**: 実装エージェント（platform-builder / backend-developer / frontend-developer / test-implementer）
+- **Write**: ops-writer（運用文書を作成・編集する）
 
 ---
 
@@ -80,10 +67,10 @@ Step 4（基本設計）以降の開発フェーズにおいて、**役割（ロ
 ### Step 4: 基本設計
 
 ```
-Lead が basic-designer に直接委譲（architect 不要）
-  basic-designer → screens.md + ui_flow.md
+Lead が designer に直接委譲（architect 不要）
+  designer → screens.md + ui_flow.md
     ↓
-  design-unit-reviewer: 上流整合性チェック
+  reviewer: 上流整合性チェック（設計単体レビュー）
     ↓
   ユーザーにコミット確認
 ```
@@ -97,10 +84,10 @@ Lead が basic-designer に直接委譲（architect 不要）
   基盤タスク（DB・セキュリティ・監視）
   機能別タスク（画面詳細 → API 定義）
     ↓
-design-unit-reviewer × 各機能: 設計整合性チェック
+reviewer × 各機能: 設計整合性チェック（設計単体レビュー）
     ↓
-必要なら統合担当: 全成果物の整合性確認
-design-cross-reviewer: 全機能横断 + 上流トレーサビリティ
+必要なら architect: 全成果物の最終統合（authz.md）
+reviewer: 全機能横断 + 上流トレーサビリティ（設計横断レビュー）
 ```
 
 ### Step 6+: 実装フェーズ
@@ -108,7 +95,7 @@ design-cross-reviewer: 全機能横断 + 上流トレーサビリティ
 ```
 指揮役: チケット起票（実装タスク分解・依存関係整理・受け入れ基準を progress.md に記載）
     ↓
-test-designer → test_strategy.md, test_cases.md
+designer → test_strategy.md, test_cases.md（テスト設計）
     ↓
 platform-builder → 骨組み・共通基盤・Docker・CI（初回のみ）
     ↓
@@ -117,10 +104,10 @@ platform-builder → 骨組み・共通基盤・Docker・CI（初回のみ）
     ↓
   backend-developer + frontend-developer
     ↓
-impl-unit-reviewer × 各機能: フロント/バック横断 + 設計トレーサビリティ
-test-reviewer: テスト品質・網羅性チェック
+reviewer × 各機能: フロント/バック横断 + 設計トレーサビリティ（実装単体レビュー）
+reviewer: テスト品質・網羅性チェック（テストレビュー）
     ↓
-impl-cross-reviewer: 全機能横断 + セキュリティ + 設計整合性
+reviewer: 全機能横断 + セキュリティ + 設計整合性（実装横断レビュー）
 ```
 
 #### platform-builder の位置づけ
@@ -138,22 +125,24 @@ impl-cross-reviewer: 全機能横断 + セキュリティ + 設計整合性
 | `/review` | reviewer エージェントの導入により将来的に廃止を検討。reviewer エージェントがワークフロー内の品質ゲートを自動化するため、手動レビューの必要性が低下する |
 | `/commit` | レビューエージェントの結果を確認してからコミットするフローに組み込み可能 |
 | `/codex-review` | Step 成果物完成後の外部レビュー。エージェントレビューは作業中の品質ゲート |
-| `/issue` | レビューエージェントが blocker を検出した場合、issue 起票につなげる |
+| `/issue` | reviewer が blocker を検出した場合、issue 起票につなげる |
 | `/plan` | 指揮役によるチケット起票の補助として機能 |
 
 ---
 
 ## レビューパターン
 
-### パターン 3: 単体レビュー（design-unit-reviewer / impl-unit-reviewer）
+### パターン 3: 単体レビュー（reviewer — 設計単体 / 実装単体）
 
 1 機能を対象に、基本設計・詳細設計・DB 設計（または フロント・バック・テスト）を横断チェック + 上流トレーサビリティ検証。
 各機能について並列に実行可能（対象ファイルが異なるため干渉しない）。
+呼び出し時のプロンプトで「設計単体レビュー」または「実装単体レビュー」を指定する。
 
-### パターン 4: 横断レビュー（design-cross-reviewer / impl-cross-reviewer）
+### パターン 4: 横断レビュー（reviewer — 設計横断 / 実装横断）
 
 全機能を横断して機能間整合性 + 成果物全体の上流トレーサビリティを検証。
 全成果物が揃った後に実行する（Step 最終タスク / 実装フェーズ最終）。
+呼び出し時のプロンプトで「設計横断レビュー」または「実装横断レビュー」を指定する。
 
 ---
 
@@ -162,13 +151,13 @@ impl-cross-reviewer: 全機能横断 + セキュリティ + 設計整合性
 Claude Code の `Agent` ツールで `subagent_type` パラメータに agent 名を指定:
 
 ```
-Agent(subagent_type="basic-designer", prompt="画面一覧・遷移を設計して...")
-Agent(subagent_type="design-unit-reviewer", prompt="基本設計の上流整合性をレビューして...")
+Agent(subagent_type="designer", prompt="画面一覧・遷移を設計して...")
+Agent(subagent_type="reviewer", prompt="基本設計の上流整合性をレビューして（設計単体レビュー）...")
 ```
 
 並列実行例:
 
 ```
-Agent(subagent_type="db-designer", prompt="DB スキーマを設計して...")
-Agent(subagent_type="detail-designer", prompt="セキュリティ設計を作成して...")
+Agent(subagent_type="designer", prompt="DB スキーマを設計して...")
+Agent(subagent_type="designer", prompt="セキュリティ設計を作成して...")
 ```
