@@ -1,6 +1,6 @@
 # AI 駆動開発フレームワーク
 
-経費精算 SaaS（[expense-saas](../expense-saas/)）の開発で実践した、Claude Code（AI コーディングエージェント）を **役割別エージェント × ワークフロー × テンプレート** で統制するための内部運用フレームワーク。
+経費精算 SaaS（[expense-saas](https://github.com/atsuro128/expense-saas)）の開発で実践した、Claude Code（AI コーディングエージェント）を **役割別エージェント × ワークフロー × テンプレート** で統制するための内部運用フレームワーク。
 
 ---
 
@@ -17,7 +17,7 @@ AI コーディングエージェントに「設計判断・実装・テスト�
 
 ## ディレクトリ構成
 
-本リポジトリは **ルール・手順書・テンプレートの正本** を集約する。Claude Code が直接読み込む実行要素（エージェント定義 / スキル / hooks）は、Claude Code の規約に従って [`root-project/.claude/`](../.claude/) 配下（`agents/` / `skills/` / `hooks/`）に配置されている。
+本リポジトリは **ルール・手順書・テンプレートの正本** を集約する。Claude Code が直接読み込む実行要素（エージェント定義 / スキル / hooks）は、Claude Code の規約に従って [`root-project/.claude/`](https://github.com/atsuro128/root-project/tree/master/.claude) 配下（`agents/` / `skills/` / `hooks/`）に配置されている。
 
 | ディレクトリ | 役割 |
 |---|---|
@@ -58,7 +58,7 @@ Claude Code のサブエージェント定義の実体は、Claude Code の規�
 
 | 関心 | 参照先 |
 |---|---|
-| 全体プロセスの完走記録 | [`dev-journal/progress-management/progress.md`](../dev-journal/progress-management/progress.md) |
-| 設計判断（ADR） | [`dev-journal/deliverables/docs/30_arch/adr/`](../dev-journal/deliverables/docs/30_arch/adr/) |
-| テスト戦略 | [`dev-journal/deliverables/docs/60_test/`](../dev-journal/deliverables/docs/60_test/) |
+| 全体プロセスの完走記録 | [`dev-journal/progress-management/progress.md`](https://github.com/atsuro128/dev-journal/blob/master/progress-management/progress.md) |
+| 設計判断（ADR） | [`dev-journal/deliverables/docs/30_arch/adr/`](https://github.com/atsuro128/dev-journal/tree/master/deliverables/docs/30_arch/adr) |
+| テスト戦略 | [`dev-journal/deliverables/docs/60_test/`](https://github.com/atsuro128/dev-journal/tree/master/deliverables/docs/60_test) |
 | Step 別作業分解 | [`guide/work-breakdown/`](./guide/work-breakdown/) |
